@@ -6,16 +6,16 @@ import { CAST } from './cast.js';
 import { REGIONS } from './regions.js';
 import { WEAPONS } from './items.js';
 import { CO, leave } from './coop.js';
-import { server, HOME, clean } from './vs.js';
+import { server, forget, HOME, clean } from './vs.js';
 export const N = { role: '', code: '', name: '', on: 0, lag: 0, ui: null }; const $ = i => document.getElementById(i);
 const ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', rand = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), x => ABC[x % 32]).join('');
 let gen = 0, ws = null, key = '', cb = {}, tries = 0, dead = 0;
 export const readJoin = (h = location.hash) => /#join=([A-Z2-9]{6})$/.exec(h)?.[1] || null; export const joinLink = () => `${HOME}#join=${N.code}`;
 const num = (x, a = -1e4, b = 1e4) => Number.isFinite(x) ? clamp(x, a, b) : 0, str = (x, n = 200) => typeof x === 'string' ? x.slice(0, n) : '';
-async function dial() { let w, B; const run = gen; try { B = await server(); } catch { if (run === gen) cb.fail?.('blocked'); return; } if (run !== gen) return; try { w = new WebSocket(`${B.replace('http', 'ws')}/ws/${N.code}?role=${N.role}&key=${key}`); } catch { cb.fail?.('blocked'); return; } ws = w; w.binaryType = 'arraybuffer'; let open = 0; const slow = setTimeout(() => { if (!open) w.close(); }, 12000);
+async function dial() { let w, B; const run = gen; try { B = await server(); } catch { if (run !== gen) return; if (tries++ < (N.direct ? 1e9 : 5)) { if (N.role === 'host' || !N.direct) setTimeout(() => { if (run === gen && !ws) dial(); }, 4000); return; } cb.fail?.('blocked'); return; } if (run !== gen) return; try { w = new WebSocket(`${B.replace('http', 'ws')}/ws/${N.code}?role=${N.role}&key=${key}`); } catch { cb.fail?.('blocked'); return; } ws = w; w.binaryType = 'arraybuffer'; let open = 0; const slow = setTimeout(() => { if (!open) w.close(); }, 12000);
   w.onopen = () => { open = 1; }; w.onmessage = e => { if (ws !== w) return; if (typeof e.data === 'string' && e.data.startsWith('{"sys"')) { try { sys(JSON.parse(e.data).sys); } catch {} return; } take(e.data); };
-  w.onclose = () => { clearTimeout(slow); if (ws !== w) return; ws = null; if (dead || (N.direct && N.role === 'guest')) return; if (tries++ < 9) setTimeout(() => { if (!ws && !dead && N.role) dial(); }, 1500); else { const r = N.on ? 'lost' : open ? 'empty' : 'blocked'; cb.fail?.(r); } }; }
-function sys(s) { if (s === 'in') { tries = N.role === 'host' ? 0 : tries; cb.ready?.(); } else if (s === 'joined' && N.role === 'host') { N.on = 1; full = 1; sentUi = ''; offer(); cb.joined?.(); } else if (s === 'left' && N.direct) {} else if (s === 'left') { rtcOff(); if (N.role === 'host') { N.on = 0; CO.nin = null; cb.left?.(); } else cb.wait?.(); } else if (s === 'full') { dead = 1; cb.fail?.('full'); } else if (s === 'taken') { N.code = rand(6); } }
+  w.onclose = () => { clearTimeout(slow); if (ws !== w) return; ws = null; if (dead || (N.direct && N.role === 'guest')) return; if (!open || tries > 0) forget(); if (N.direct || tries++ < (N.role === 'host' ? 30 : 9)) setTimeout(() => { if (!ws && !dead && N.role) dial(); }, N.role === 'host' ? 3000 : 1500); else { const r = N.on ? 'lost' : open ? 'empty' : 'blocked'; cb.fail?.(r); } }; }
+function sys(s) { if (s === 'in') { tries = N.role === 'host' ? 0 : tries; cb.ready?.(); } else if (s === 'joined' && N.role === 'host') { N.on = 1; full = 1; sentUi = ''; offer(); cb.joined?.(); } else if (s === 'left' && (N.direct || way === 0 && pc)) {} else if (s === 'left') { rtcOff(); if (N.role === 'host') { N.on = 0; CO.nin = null; cb.left?.(); } else cb.wait?.(); } else if (s === 'full') { dead = 1; cb.fail?.('full'); } else if (s === 'taken') { N.code = rand(6); } }
 const send = o => { if (dc?.readyState === 'open') { if (dc.bufferedAmount < 6e5) dc.send(o); } else if (ws?.readyState === 1) ws.send(o); };
 /* the server only introduces the two players: after that the game goes straight from one computer to the other */
 let pc = null, dc = null, way = 0; const ICE = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }], sig = o => { if (ws?.readyState === 1) ws.send(JSON.stringify(o)); };
