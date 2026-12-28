@@ -10,7 +10,7 @@ $Host.UI.RawUI.WindowTitle = 'The Last Furrow server (keep this window open)'
 
 $exe = Join-Path $here 'server.exe'
 # close what an earlier window of this same server left behind (nothing else is touched)
-Get-CimInstance Win32_Process -ErrorAction SilentlyContinue | Where-Object { $_.ProcessId -ne $PID -and ( ($_.Name -eq 'server.exe' -and $_.ExecutablePath -eq $exe) -or ($_.Name -eq 'cloudflared.exe' -and $_.CommandLine -like '*127.0.0.1:8787*') -or ($_.Name -like 'powershell*' -and $_.CommandLine -like ('*' + $here + '*start.ps1*')) ) } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+Get-CimInstance Win32_Process -ErrorAction SilentlyContinue | Where-Object { $_.ProcessId -ne $PID -and ( ($_.Name -eq 'server.exe' -and $_.ExecutablePath -eq $exe) -or ($_.Name -in 'cloudflared.exe', 'ssh.exe' -and $_.CommandLine -like '*127.0.0.1:8787*') -or ($_.Name -like 'powershell*' -and $_.CommandLine -like ('*' + $here + '*start.ps1*')) ) } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
 Start-Sleep 1
 if (-not (Test-Path $exe) -or (Get-Item $exe).LastWriteTime -lt (Get-Item 'server.rs').LastWriteTime) {
   $rustc = Find 'rustc' @("$env:USERPROFILE\.cargo\bin\rustc.exe")
@@ -21,7 +21,8 @@ if (-not (Test-Path $exe) -or (Get-Item $exe).LastWriteTime -lt (Get-Item 'serve
   Say 'BUILD OK'
 }
 $cf = Find 'cloudflared' @("${env:ProgramFiles(x86)}\cloudflared\cloudflared.exe", "$env:ProgramFiles\cloudflared\cloudflared.exe", "$env:LOCALAPPDATA\Microsoft\WinGet\Links\cloudflared.exe", "$env:USERPROFILE\Documents\qchain\cloudflared.exe")
-if (-not $cf) { Say 'STOP: cloudflared was not found on this PC.'; Read-Host 'Press Enter'; exit 1 }
+$ssh = Find 'ssh' @("$env:SystemRoot\System32\OpenSSH\ssh.exe", "$env:ProgramFiles\Git\usr\bin\ssh.exe")
+if (-not $cf -and -not $ssh) { Say 'STOP: neither cloudflared nor ssh was found on this PC.'; Read-Host 'Press Enter'; exit 1 }
 $git = Find 'git' @("$env:ProgramFiles\Git\cmd\git.exe")
 if (-not $git) { Say 'STOP: Git was not found on this PC.'; Read-Host 'Press Enter'; exit 1 }
 
@@ -54,13 +55,20 @@ try {
     if (-not $tun -or $tun.HasExited -or $bad -ge 3) {
       if ($tun -and -not $tun.HasExited) { Stop-Process -Id $tun.Id -Force -ErrorAction SilentlyContinue }
       $url = ''; $bad = 0; $done = $false; $n++; $tl = Join-Path $here 'tunnel.log'; Start-Sleep 1; Remove-Item -LiteralPath $tl -ErrorAction SilentlyContinue
-      Say 'Opening the tunnel...'
-      $how = if ($n % 2) { 'quic' } else { 'http2' }
-      $tun = Start-Process -FilePath $cf -ArgumentList 'tunnel', '--no-autoupdate', '--protocol', $how, '--url', 'http://127.0.0.1:8787' -PassThru -WindowStyle Hidden -RedirectStandardError $tl -RedirectStandardOutput (Join-Path $here 'tunnel-out.log')
-      for ($i = 0; $i -lt 40 -and -not $url; $i++) { Start-Sleep 1; $m = Select-String -LiteralPath $tl -Pattern 'https://[a-z0-9-]+\.trycloudflare\.com' -ErrorAction SilentlyContinue | Where-Object { $_.Matches[0].Value -ne 'https://api.trycloudflare.com' } | Select-Object -First 1; if ($m) { $url = $m.Matches[0].Value } }
-      if (-not $url) { Say 'Cloudflare gave no address. Trying again in 2 minutes'; Stop-Process -Id $tun.Id -Force -ErrorAction SilentlyContinue; $tun = $null; Start-Sleep 120; continue }
-      Start-Sleep 12; $ok = $false
-      for ($i = 0; $i -lt 5 -and -not $ok; $i++) { $ok = Test-Url $url; if (-not $ok) { Start-Sleep 20; Clear-DnsClientCache -ErrorAction SilentlyContinue } }
+      $to = Join-Path $here 'tunnel-out.log'
+      # two free tunnels take turns: when one of the companies has a bad day, the other is used
+      $viaSsh = $ssh -and (-not $cf -or $n % 2 -eq 1)
+      if ($viaSsh) {
+        Say 'Opening the tunnel (localhost.run)...'
+        $tun = Start-Process -FilePath $ssh -ArgumentList '-N', '-T', '-o', 'StrictHostKeyChecking=accept-new', '-o', 'UserKnownHostsFile=known_hosts.txt', '-o', 'ServerAliveInterval=25', '-o', 'ServerAliveCountMax=3', '-o', 'ExitOnForwardFailure=yes', '-o', 'BatchMode=yes', '-R', '80:127.0.0.1:8787', 'nokey@localhost.run' -PassThru -WindowStyle Hidden -WorkingDirectory $here -RedirectStandardError $tl -RedirectStandardOutput $to
+      } else {
+        Say 'Opening the tunnel (Cloudflare)...'
+        $tun = Start-Process -FilePath $cf -ArgumentList 'tunnel', '--no-autoupdate', '--url', 'http://127.0.0.1:8787' -PassThru -WindowStyle Hidden -RedirectStandardError $tl -RedirectStandardOutput $to
+      }
+      for ($i = 0; $i -lt 40 -and -not $url; $i++) { Start-Sleep 1; $m = Select-String -LiteralPath $tl, $to -Pattern 'https://[a-z0-9-]+\.(trycloudflare\.com|lhr\.life)' -ErrorAction SilentlyContinue | Where-Object { $_.Matches[0].Value -ne 'https://api.trycloudflare.com' } | Select-Object -First 1; if ($m) { $url = $m.Matches[0].Value } }
+      if (-not $url) { Say 'No address came. Trying the other one'; Stop-Process -Id $tun.Id -Force -ErrorAction SilentlyContinue; $tun = $null; Start-Sleep 15; continue }
+      Start-Sleep 6; $ok = $false
+      for ($i = 0; $i -lt 4 -and -not $ok; $i++) { $ok = Test-Url $url; if (-not $ok) { Start-Sleep 15; Clear-DnsClientCache -ErrorAction SilentlyContinue } }
       if (-not $ok) { Say "The tunnel $url does not answer. Opening another"; $bad = 9; continue }
       Say "TUNNEL OK $url"; $next = Get-Date
     }
