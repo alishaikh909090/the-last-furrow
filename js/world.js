@@ -31,7 +31,7 @@ export const gpu = dbg ? renderer.getContext().getParameter(dbg.UNMASKED_RENDERE
 // quality ladder: [render scale, wheat density]. Moves by itself to hold the frame rate.
 export const LEVELS = [[1.35, 1], [1, 1], [1, .72], [.9, .56], [.8, .44], [.7, .34], [.58, .26], [.46, .2]]; // sharpness goes last: wheat thins out before the picture gets softer
 const LK = 'last-furrow-level', kept = (() => { try { return localStorage.getItem(LK); } catch { return null; } })(); export const keepLevel = () => { try { localStorage.setItem(LK, level); } catch {} };
-export let level = kept !== null && kept >= 0 && kept < 8 ? +kept : /U?HD Graphics|Mali|Adreno/i.test(gpu) ? 5 : /Intel|Swift/i.test(gpu) ? 4 : 1;
+export let level = kept !== null && kept >= 0 && kept < 8 ? +kept : /U?HD Graphics|Mali|Adreno/i.test(gpu) ? 5 : /Intel|Swift/i.test(gpu) ? 4 : matchMedia('(pointer:coarse)').matches ? 4 : 1; if (kept === null && matchMedia('(pointer:coarse)').matches && /Mali|Adreno|PowerVR/i.test(gpu)) level = 6;
 
 /* ---------- painted textures ---------- */
 function tex(c, rep) { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.NoColorSpace; if (rep) t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; }

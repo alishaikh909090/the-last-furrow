@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>The Last Furrow</title>
 <meta name="claude:search" content="A 3D story action game in the browser. You play Rook, a cartoon warrior whose sister has been forgotten by everyone but him. Twelve chapters with cutscenes, giant guardian bosses with bloody finishers, side missions, training, a shop, a forge, a skill tree and outfits across seven painted regions. Keyboard, mouse, gamepad and touch.">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="css/game.css">
 </head>
@@ -23,13 +23,14 @@
       <div class="row"><span class="pip"></span><span class="pip"></span><span class="pip"></span><span id="seeds"></span></div></div>
   </div>
   <div class="purse hudp"><b class="coin" id="coins">0</b><b class="iron" id="iron">0</b></div>
+  <div id="p2">Player two<div class="bar"><i id="p2h"></i></div></div>
   <div id="wn"></div>
   <canvas id="mini" width="352" height="352" aria-hidden="true"></canvas>
   <div id="combo"></div><div id="obj"></div><div id="tip"></div><div id="mk"><i></i><span></span></div><div id="prompt"></div><div id="call" class="big"></div>
 </div>
 
-<div id="touch"><div id="stick"><i></i></div>
-<button data-a="light" style="right:92px;bottom:24px">Slash</button><button data-a="heavy" style="right:100px;bottom:102px">Special</button><button data-a="dodge" style="right:14px;bottom:58px">Dodge</button><button data-a="parry" style="right:22px;bottom:138px">Parry</button><button data-a="heal" style="right:176px;bottom:24px">Heal</button><button data-a="swap" style="right:260px;bottom:24px">Swap</button><button data-a="art" style="right:104px;bottom:180px">Art</button><button data-a="map" style="left:86px;bottom:176px;width:54px;height:54px">Map</button><button data-a="use" style="right:182px;bottom:102px">Use</button><button data-a="menu" style="left:22px;bottom:176px;width:54px;height:54px">Menu</button></div>
+<div id="touch"><div id="zone"></div><div id="stick"><i></i></div>
+<button data-a="light" class="b1">Slash</button><button data-a="dodge" class="b2">Dodge</button><button data-a="heavy" class="b3">Special</button><button data-a="parry" class="b4">Parry</button><button data-a="heal" class="s1">Heal</button><button data-a="swap" class="s2">Swap</button><button data-a="art" class="s3">Art</button><button data-a="use" class="us">Use</button><button data-a="menu" class="mn">Menu</button><button data-a="ride" class="rd">Goat</button><button data-a="map" class="mp" aria-label="Map"></button></div>
 
 <div id="art"><div id="arttext"></div></div>
 <div id="dlg" data-w=""><i class="ic" id="dpic"></i><div id="dname"></div><div id="dtext"></div></div>
@@ -42,11 +43,14 @@
   <div id="noren"><i></i><i></i><i></i><section>
     <h1 class="big">The Last Furrow</h1>
     <p>A bell rings in the north, and everyone forgets your sister. Everyone but you.</p>
-    <div class="row"><button id="cont" class="pri" hidden>Continue<small></small></button><button id="new" class="pri" disabled>Painting the valley…</button><button id="how">Controls</button></div>
+    <div class="row"><button id="vs" class="pri" hidden></button><button id="cont" class="pri" hidden>Continue<small></small></button><button id="new" class="pri" disabled><span>Loading</span><i></i></button><button id="day" hidden>Daily challenge</button><button id="how">Controls</button></div>
   </section></div>
   <div id="keys" hidden></div>
 </section>
 <script>addEventListener('error',e=>{const b=document.getElementById('new');if(b&&b.disabled)b.textContent='Could not load. Please reload the page.'},true)</script>
-<script type="module" src="js/game.js"></script>
+<script type="module">/*boot*/
+const n = document.getElementById('new'), t = n.firstChild, bar = n.lastChild, go = p => { if (!n.disabled) return; t.textContent = p < 1 ? `Loading ${Math.floor(p * 100)}%` : 'Painting the valley…'; n.style.setProperty('--p', p); }; go(0);
+try { const r = await fetch('js/models.js'); if (r.ok && r.body) { const d = r.body.getReader(); let k = 0; for (;;) { const q = await d.read(); if (q.done) break; k += q.value.length; go(Math.min(.99, k / 8382591)); } } } catch {} go(1); await new Promise(f => setTimeout(f, 30));
+import('./js/game.js').catch(e => { console.error(e); t.textContent = 'Could not load. Please reload the page.'; });/*end*/</script>
 </body>
 </html>
