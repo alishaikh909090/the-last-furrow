@@ -65,7 +65,7 @@ try {
         Say 'Opening the tunnel (Cloudflare)...'
         $tun = Start-Process -FilePath $cf -ArgumentList 'tunnel', '--no-autoupdate', '--url', 'http://127.0.0.1:8787' -PassThru -WindowStyle Hidden -RedirectStandardError $tl -RedirectStandardOutput $to
       }
-      for ($i = 0; $i -lt 40 -and -not $url; $i++) { Start-Sleep 1; $m = Select-String -LiteralPath $tl, $to -Pattern 'https://[a-z0-9-]+\.(trycloudflare\.com|lhr\.life)' -ErrorAction SilentlyContinue | Where-Object { $_.Matches[0].Value -ne 'https://api.trycloudflare.com' } | Select-Object -First 1; if ($m) { $url = $m.Matches[0].Value } }
+      for ($i = 0; $i -lt 40 -and -not $url; $i++) { Start-Sleep 1; $m = Select-String -LiteralPath $tl, $to -Pattern 'https://([a-z0-9-]+\.)+(trycloudflare\.com|lhr\.life)' -ErrorAction SilentlyContinue | Where-Object { $_.Matches[0].Value -ne 'https://api.trycloudflare.com' } | Select-Object -First 1; if ($m) { $url = $m.Matches[0].Value } }
       if (-not $url) { Get-Content -LiteralPath $tl, $to -ErrorAction SilentlyContinue | Select-Object -Last 40 | Set-Content -LiteralPath (Join-Path $here 'last-fail.log'); Say 'No address came. Trying the other one'; Stop-Process -Id $tun.Id -Force -ErrorAction SilentlyContinue; $tun = $null; Start-Sleep 15; continue }
       Start-Sleep 6; $ok = $false
       for ($i = 0; $i -lt 4 -and -not $ok; $i++) { $ok = Test-Url $url; if (-not $ok) { Start-Sleep 15; Clear-DnsClientCache -ErrorAction SilentlyContinue } }
