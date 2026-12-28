@@ -9,6 +9,9 @@ Set-Content -LiteralPath $log -Value '' -Encoding UTF8
 $Host.UI.RawUI.WindowTitle = 'The Last Furrow server (keep this window open)'
 
 $exe = Join-Path $here 'server.exe'
+# close what an earlier window of this same server left behind (nothing else is touched)
+Get-CimInstance Win32_Process -ErrorAction SilentlyContinue | Where-Object { $_.ProcessId -ne $PID -and ( ($_.Name -eq 'server.exe' -and $_.ExecutablePath -eq $exe) -or ($_.Name -eq 'cloudflared.exe' -and $_.CommandLine -like '*127.0.0.1:8787*') -or ($_.Name -like 'powershell*' -and $_.CommandLine -like ('*' + $here + '*start.ps1*')) ) } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+Start-Sleep 1
 if (-not (Test-Path $exe) -or (Get-Item $exe).LastWriteTime -lt (Get-Item 'server.rs').LastWriteTime) {
   $rustc = Find 'rustc' @("$env:USERPROFILE\.cargo\bin\rustc.exe")
   if (-not $rustc) { Say 'STOP: Rust was not found on this PC.'; Read-Host 'Press Enter'; exit 1 }
@@ -29,35 +32,44 @@ try { [void][Furrow.Awake]::SetThreadExecutionState([uint32]2147483649) } catch 
 function Test-Url($u) { try { return (Invoke-WebRequest -UseBasicParsing -Uri "$u/api/ok" -TimeoutSec 8).Content -match 'last furrow' } catch { return $false } }
 function Start-Server { if (Test-Url 'http://127.0.0.1:8787') { return $null }; $p = Start-Process -FilePath $exe -WorkingDirectory $here -PassThru -WindowStyle Hidden; Start-Sleep 1; return $p }
 $repo = 'https://github.com/alishaikh909090/the-last-furrow.git'
+$w = Join-Path $here 'address'
+function Published($u) { try { return (Invoke-WebRequest -UseBasicParsing -TimeoutSec 10 -Uri ('https://raw.githubusercontent.com/alishaikh909090/the-last-furrow/server/server.json?t=' + [DateTime]::Now.Ticks)).Content -match [regex]::Escape($u) } catch { return $false } }
+# writes the address down; the push runs on its own, so a sign-in window never stops the server
 function Publish($u) {
-  $w = Join-Path $here 'address'
-  if (-not (Test-Path (Join-Path $w '.git'))) { & $git clone -q --branch server --single-branch $repo $w 2>&1 | ForEach-Object { Add-Content -LiteralPath $log -Value "$_" } }
-  if (-not (Test-Path (Join-Path $w '.git'))) { Say 'Could not download the address file from GitHub'; return $false }
-  & $git -C $w pull -q --rebase 2>&1 | Out-Null
+  if (-not (Test-Path (Join-Path $w '.git'))) { & $git clone -q --branch server --single-branch $repo $w 2>&1 | Out-Null }
+  if (-not (Test-Path (Join-Path $w '.git'))) { Say 'Could not download the address file from GitHub'; return $null }
+  & $git -C $w fetch -q origin server 2>&1 | Out-Null
+  & $git -C $w reset -q --hard origin/server 2>&1 | Out-Null
   [IO.File]::WriteAllText((Join-Path $w 'server.json'), "{`"url`":`"$u`"}`n")
   & $git -C $w add server.json 2>&1 | Out-Null
   & $git -C $w -c user.name=alishaikh909090 -c user.email=alishaikh909090@users.noreply.github.com commit -qm 'Server address' 2>&1 | Out-Null
-  & $git -C $w push -q origin server 2>&1 | ForEach-Object { Add-Content -LiteralPath $log -Value "$_" }
-  return ($LASTEXITCODE -eq 0)
+  return Start-Process -FilePath $git -ArgumentList '-C', ('"' + $w + '"'), 'push', '-q', 'origin', 'HEAD:server' -PassThru -NoNewWindow -RedirectStandardError (Join-Path $here 'push.log')
 }
 
-$srv = Start-Server; $tun = $null; $url = ''; $told = ''; $bad = 0
+$srv = Start-Server; $tun = $null; $url = ''; $done = $false; $bad = 0; $push = $null; $next = Get-Date; $n = 0
 if (Test-Url 'http://127.0.0.1:8787') { Say 'SERVER OK' } else { Say 'STOP: the server did not start.'; Read-Host 'Press Enter'; exit 1 }
 try {
   while ($true) {
     if (-not (Test-Url 'http://127.0.0.1:8787')) { Say 'Starting the server again'; $srv = Start-Server }
-    if (-not $tun -or $tun.HasExited -or $bad -ge 4) {
+    if (-not $tun -or $tun.HasExited -or $bad -ge 3) {
       if ($tun -and -not $tun.HasExited) { Stop-Process -Id $tun.Id -Force -ErrorAction SilentlyContinue }
-      $url = ''; $bad = 0; $tl = Join-Path $here 'tunnel.log'; Remove-Item -LiteralPath $tl -ErrorAction SilentlyContinue
+      $url = ''; $bad = 0; $done = $false; $n++; $tl = Join-Path $here 'tunnel.log'; Start-Sleep 1; Remove-Item -LiteralPath $tl -ErrorAction SilentlyContinue
       Say 'Opening the tunnel...'
-      $tun = Start-Process -FilePath $cf -ArgumentList 'tunnel', '--no-autoupdate', '--url', 'http://127.0.0.1:8787' -PassThru -WindowStyle Hidden -RedirectStandardError $tl -RedirectStandardOutput (Join-Path $here 'tunnel-out.log')
+      $how = if ($n % 2) { 'quic' } else { 'http2' }
+      $tun = Start-Process -FilePath $cf -ArgumentList 'tunnel', '--no-autoupdate', '--protocol', $how, '--url', 'http://127.0.0.1:8787' -PassThru -WindowStyle Hidden -RedirectStandardError $tl -RedirectStandardOutput (Join-Path $here 'tunnel-out.log')
       for ($i = 0; $i -lt 40 -and -not $url; $i++) { Start-Sleep 1; $m = Select-String -LiteralPath $tl -Pattern 'https://[a-z0-9-]+\.trycloudflare\.com' -ErrorAction SilentlyContinue | Where-Object { $_.Matches[0].Value -ne 'https://api.trycloudflare.com' } | Select-Object -First 1; if ($m) { $url = $m.Matches[0].Value } }
       if (-not $url) { Say 'Cloudflare gave no address. Trying again in 2 minutes'; Stop-Process -Id $tun.Id -Force -ErrorAction SilentlyContinue; $tun = $null; Start-Sleep 120; continue }
-      Say "TUNNEL OK $url"
+      Start-Sleep 12; $ok = $false
+      for ($i = 0; $i -lt 5 -and -not $ok; $i++) { $ok = Test-Url $url; if (-not $ok) { Start-Sleep 20; Clear-DnsClientCache -ErrorAction SilentlyContinue } }
+      if (-not $ok) { Say "The tunnel $url does not answer. Opening another"; $bad = 9; continue }
+      Say "TUNNEL OK $url"; $next = Get-Date
     }
-    if ($url -ne $told) { if (Publish $url) { $told = $url; Say 'ADDRESS OK. The game is online. Keep this window open.' } else { Say 'GitHub did not accept the address. If a GitHub sign-in window is open, please sign in. Trying again in 1 minute' } }
-    Start-Sleep 60
-    if (Test-Url $url) { $bad = 0 } else { $bad++ }
+    if (-not $done) {
+      if (Published $url) { $done = $true; Say 'ADDRESS OK. The game is online. Keep this window open.' }
+      elseif ((-not $push -or $push.HasExited) -and (Get-Date) -ge $next) { $push = Publish $url; $next = (Get-Date).AddMinutes(4); Say 'Sending the address to GitHub. If a GitHub window opens, please sign in once' }
+    }
+    Start-Sleep 20
+    if (Test-Url $url) { $bad = 0 } else { $bad++; Say "No answer through the tunnel ($bad)"; Clear-DnsClientCache -ErrorAction SilentlyContinue }
   }
 } finally {
   if ($tun -and -not $tun.HasExited) { Stop-Process -Id $tun.Id -Force -ErrorAction SilentlyContinue }
