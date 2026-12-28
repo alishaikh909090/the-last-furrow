@@ -60,13 +60,13 @@ try {
       $viaSsh = $ssh -and (-not $cf -or $n % 2 -eq 1)
       if ($viaSsh) {
         Say 'Opening the tunnel (localhost.run)...'
-        $tun = Start-Process -FilePath $ssh -ArgumentList '-N', '-T', '-o', 'StrictHostKeyChecking=accept-new', '-o', 'UserKnownHostsFile=known_hosts.txt', '-o', 'ServerAliveInterval=25', '-o', 'ServerAliveCountMax=3', '-o', 'ExitOnForwardFailure=yes', '-o', 'BatchMode=yes', '-R', '80:127.0.0.1:8787', 'nokey@localhost.run' -PassThru -WindowStyle Hidden -WorkingDirectory $here -RedirectStandardError $tl -RedirectStandardOutput $to
+        $tun = Start-Process -FilePath $ssh -ArgumentList '-T', '-o', 'StrictHostKeyChecking=accept-new', '-o', 'UserKnownHostsFile=known_hosts.txt', '-o', 'ServerAliveInterval=25', '-o', 'ServerAliveCountMax=3', '-o', 'ExitOnForwardFailure=yes', '-o', 'BatchMode=yes', '-R', '80:127.0.0.1:8787', 'nokey@localhost.run' -PassThru -WindowStyle Hidden -WorkingDirectory $here -RedirectStandardError $tl -RedirectStandardOutput $to
       } else {
         Say 'Opening the tunnel (Cloudflare)...'
         $tun = Start-Process -FilePath $cf -ArgumentList 'tunnel', '--no-autoupdate', '--url', 'http://127.0.0.1:8787' -PassThru -WindowStyle Hidden -RedirectStandardError $tl -RedirectStandardOutput $to
       }
       for ($i = 0; $i -lt 40 -and -not $url; $i++) { Start-Sleep 1; $m = Select-String -LiteralPath $tl, $to -Pattern 'https://[a-z0-9-]+\.(trycloudflare\.com|lhr\.life)' -ErrorAction SilentlyContinue | Where-Object { $_.Matches[0].Value -ne 'https://api.trycloudflare.com' } | Select-Object -First 1; if ($m) { $url = $m.Matches[0].Value } }
-      if (-not $url) { Say 'No address came. Trying the other one'; Stop-Process -Id $tun.Id -Force -ErrorAction SilentlyContinue; $tun = $null; Start-Sleep 15; continue }
+      if (-not $url) { Get-Content -LiteralPath $tl, $to -ErrorAction SilentlyContinue | Select-Object -Last 40 | Set-Content -LiteralPath (Join-Path $here 'last-fail.log'); Say 'No address came. Trying the other one'; Stop-Process -Id $tun.Id -Force -ErrorAction SilentlyContinue; $tun = $null; Start-Sleep 15; continue }
       Start-Sleep 6; $ok = $false
       for ($i = 0; $i -lt 4 -and -not $ok; $i++) { $ok = Test-Url $url; if (-not $ok) { Start-Sleep 15; Clear-DnsClientCache -ErrorAction SilentlyContinue } }
       if (-not $ok) { Say "The tunnel $url does not answer. Opening another"; $bad = 9; continue }
