@@ -6,8 +6,8 @@
 <meta name="claude:search" content="A 3D story action game in the browser. You play Rook, a cartoon warrior whose sister has been forgotten by everyone but him. Twelve chapters with cutscenes, giant guardian bosses with bloody finishers, side missions, training, a shop, a forge, a skill tree and outfits across seven painted regions. Keyboard, mouse, gamepad and touch.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="css/game.css?v=8f1cd76c">
-<script type="importmap">{"imports": {"./js/actors.js": "./js/actors.js?v=8f1cd76c", "./js/audio.js": "./js/audio.js?v=8f1cd76c", "./js/beast.js": "./js/beast.js?v=8f1cd76c", "./js/cast.js": "./js/cast.js?v=8f1cd76c", "./js/coop.js": "./js/coop.js?v=8f1cd76c", "./js/fur.js": "./js/fur.js?v=8f1cd76c", "./js/fx.js": "./js/fx.js?v=8f1cd76c", "./js/game.js": "./js/game.js?v=8f1cd76c", "./js/gore.js": "./js/gore.js?v=8f1cd76c", "./js/items.js": "./js/items.js?v=8f1cd76c", "./js/modes.js": "./js/modes.js?v=8f1cd76c", "./js/regions.js": "./js/regions.js?v=8f1cd76c", "./js/sig.js": "./js/sig.js?v=8f1cd76c", "./js/story.js": "./js/story.js?v=8f1cd76c", "./js/titans.js": "./js/titans.js?v=8f1cd76c", "./js/ui.js": "./js/ui.js?v=8f1cd76c", "./js/voices.js": "./js/voices.js?v=8f1cd76c", "./js/vs.js": "./js/vs.js?v=8f1cd76c", "./js/wild.js": "./js/wild.js?v=8f1cd76c", "./js/world.js": "./js/world.js?v=8f1cd76c"}}</script>
+<link rel="stylesheet" href="css/game.css?v=c2355e27">
+<script type="importmap">{"imports": {"./js/actors.js": "./js/actors.js?v=c2355e27", "./js/audio.js": "./js/audio.js?v=c2355e27", "./js/beast.js": "./js/beast.js?v=c2355e27", "./js/cast.js": "./js/cast.js?v=c2355e27", "./js/coop.js": "./js/coop.js?v=c2355e27", "./js/fur.js": "./js/fur.js?v=c2355e27", "./js/fx.js": "./js/fx.js?v=c2355e27", "./js/game.js": "./js/game.js?v=c2355e27", "./js/gore.js": "./js/gore.js?v=c2355e27", "./js/items.js": "./js/items.js?v=c2355e27", "./js/modes.js": "./js/modes.js?v=c2355e27", "./js/net.js": "./js/net.js?v=c2355e27", "./js/regions.js": "./js/regions.js?v=c2355e27", "./js/sig.js": "./js/sig.js?v=c2355e27", "./js/story.js": "./js/story.js?v=c2355e27", "./js/titans.js": "./js/titans.js?v=c2355e27", "./js/ui.js": "./js/ui.js?v=c2355e27", "./js/voices.js": "./js/voices.js?v=c2355e27", "./js/vs.js": "./js/vs.js?v=c2355e27", "./js/wild.js": "./js/wild.js?v=c2355e27", "./js/world.js": "./js/world.js?v=c2355e27"}}</script>
 </head>
 <body>
 <canvas id="c" tabindex="0" aria-label="The Last Furrow, an action adventure game"></canvas>
@@ -24,10 +24,10 @@
       <div class="row"><span class="pip"></span><span class="pip"></span><span class="pip"></span><span id="seeds"></span></div></div>
   </div>
   <div class="purse hudp"><b class="coin" id="coins">0</b><b class="iron" id="iron">0</b></div>
-  <div id="p2">Player two<div class="bar"><i id="p2h"></i></div></div>
+  <div id="p2"><span id="p2n">Player two</span><div class="bar"><i id="p2h"></i></div></div>
   <div id="wn"></div>
   <canvas id="mini" width="352" height="352" aria-hidden="true"></canvas>
-  <div id="combo"></div><div id="obj"></div><div id="tip"></div><div id="mk"><i></i><span></span></div><div id="prompt"></div><div id="call" class="big"></div>
+  <div id="combo"></div><div id="netn"></div><div id="obj"></div><div id="tip"></div><div id="mk"><i></i><span></span></div><div id="prompt"></div><div id="call" class="big"></div>
 </div>
 
 <div id="touch"><div id="zone"></div><div id="stick"><i></i></div>
