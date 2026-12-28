@@ -1,0 +1,23 @@
+// Coats for the guardians: fur, scales or warts grown over the bare hide, plus eyes that look at you.
+import { THREE, Color, sr, v3, clamp } from './world.js';
+const LEAF = 6 / 255, A = v3(), B = v3(), C = v3(), N = v3(), Q = v3(), F = v3(), X = v3(), T = v3();
+const STY = {
+  boar: { den: 30, l: .34, w: .055, lift: .30, tip: 1.38, root: .74, back: .8 }, stag: { den: 46, l: .20, w: .034, lift: .18, tip: 1.30, root: .80, back: .5 },
+  bear: { den: 34, l: .36, w: .066, lift: .34, tip: 1.10, root: .80, back: .25 }, ram: { den: 17, l: .27, w: .125, lift: .16, tip: 1.5, root: .62, back: 1.1, scale: 1 }, toad: { den: 7, wart: 1 }
+};
+export function coat(M, cf, id) {
+  const s = STY[id]; if (!s || !M.r) return; const plate = id === 'ram', hide = [cf.hide, cf.belly, cf.dark, cf.snout, ...(plate ? [cf.lac, cf.lacd] : [])].map(c => new Color(c)), P = M.p, NN = M.n, CC = M.c, R = M.r.slice(); let grown = 0;
+  for (const [i0, i1, v0, v1, m0] of R) {
+    if (v1 - v0 < 70 || (m0[0] > .05 && !(plate && m0[0] < .95 && m0[0] > .75)) || m0[1] > .05) continue; let r = 0, g = 0, b = 0; for (let i = v0; i < v1; i++) { r += CC[i * 3]; g += CC[i * 3 + 1]; b += CC[i * 3 + 2]; } const n = v1 - v0, d = Math.min(...hide.map(h => Math.abs(h.r - r / n) + Math.abs(h.g - g / n) + Math.abs(h.b - b / n))); if (d > .3) continue;
+    const ar = []; let tot = 0; for (let i = i0; i < i1; i += 3) { A.fromArray(P, M.i[i] * 3); B.fromArray(P, M.i[i + 1] * 3); C.fromArray(P, M.i[i + 2] * 3); tot += B.sub(A).cross(C.sub(A)).length() / 2; ar.push(tot); } let k = Math.min(1100, tot * s.den | 0);
+    while (k-- > 0) {
+      const t = sr() * tot; let lo = 0, hi = ar.length - 1; while (lo < hi) { const q = lo + hi >> 1; ar[q] < t ? lo = q + 1 : hi = q; } const a = M.i[i0 + lo * 3], c = M.i[i0 + lo * 3 + 1], e = M.i[i0 + lo * 3 + 2]; let u = sr(), v = sr(); if (u + v > 1) { u = 1 - u; v = 1 - v; } const w = 1 - u - v;
+      Q.set(0, 0, 0); N.set(0, 0, 0); const col = [0, 0, 0]; for (const [q, z] of [[a, w], [c, u], [e, v]]) { Q.x += P[q * 3] * z; Q.y += P[q * 3 + 1] * z; Q.z += P[q * 3 + 2] * z; N.x += NN[q * 3] * z; N.y += NN[q * 3 + 1] * z; N.z += NN[q * 3 + 2] * z; for (let j = 0; j < 3; j++) col[j] += CC[q * 3 + j] * z; } N.normalize(); const jit = 1 + sr(-.13, .13), base = P.length / 3;
+      const put = (p, k2, sw) => { P.push(p.x, p.y, p.z); NN.push(N.x, N.y, N.z); CC.push(clamp(col[0] * k2 * jit), clamp(col[1] * k2 * jit), clamp(col[2] * k2 * jit)); M.m.push(LEAF, 0, sw); };
+      if (s.wart) { const r1 = sr() < .2 ? sr(.09, .17) : sr(.03, .075); X.set(N.y, N.z, N.x).cross(N).normalize(); T.crossVectors(N, X); put(F.copy(Q).addScaledVector(N, r1 * .62), 1.42, 0); for (let j = 0; j < 6; j++) { const h = j / 6 * 6.2832; put(F.copy(Q).addScaledVector(X, Math.cos(h) * r1).addScaledVector(T, Math.sin(h) * r1).addScaledVector(N, -.01), .92, 0); const o = base + 1 + j, z = base + 1 + (j + 1) % 6; NN[o * 3] = N.x * .5 + X.x * Math.cos(h) * .8 + T.x * Math.sin(h) * .8; NN[o * 3 + 1] = N.y * .5 + X.y * Math.cos(h) * .8 + T.y * Math.sin(h) * .8; NN[o * 3 + 2] = N.z * .5 + X.z * Math.cos(h) * .8 + T.z * Math.sin(h) * .8; M.i.push(base, o, z); } continue; }
+      F.set(sr(-.3, .3), -.62 + sr(-.25, .2), -s.back + sr(-.25, .25)); F.addScaledVector(N, -F.dot(N)).normalize().addScaledVector(N, s.lift * sr(.5, 1.4)).normalize(); X.crossVectors(F, N).normalize(); const L = s.l * sr(.65, 1.35), W = s.w * sr(.75, 1.3); T.copy(Q).addScaledVector(F, -L * .25).addScaledVector(N, .006);
+      put(T, s.root, 0); T.copy(Q).addScaledVector(F, L * (s.scale ? .42 : .22)).addScaledVector(N, .012); put(T.clone().addScaledVector(X, W), 1, .12); put(Q.clone().addScaledVector(F, L * .8).addScaledVector(N, .01), s.tip, .3); put(T.addScaledVector(X, -W), 1, .12); M.i.push(base, base + 1, base + 2, base, base + 2, base + 3); }
+    grown++; }
+  return grown; }
+/* a dark slit pupil and a wet highlight on every glowing eye */
+export function pupils(M, cf) { for (const [i0, i1, v0, v1, m0, eye] of M.r.slice()) if (eye) { const c = v3(), lo = v3(1e9, 1e9, 1e9), hi = v3(-1e9, -1e9, -1e9); for (let i = v0; i < v1; i++) { A.fromArray(M.p, i * 3); lo.min(A); hi.max(A); } c.addVectors(lo, hi).multiplyScalar(.5); const r = Math.max(hi.x - lo.x, hi.y - lo.y) / 2, d = Math.sign(c.x) || 1; const dir = v3(d * .8, .08, .6).normalize(), g = new THREE.SphereGeometry(r * .62, 10, 8); g.scale(.42, 1.1, .5); g.rotateY(d * .95); g.translate(c.x + dir.x * r * .62, c.y + dir.y * r * .5, c.z + dir.z * (hi.z - lo.z) / 2 * .62); M.add(g, '#14080c', [0, 0, 0]); const h = new THREE.SphereGeometry(r * .17, 6, 5); h.translate(c.x + dir.x * r * .95, c.y + r * .38, c.z + dir.z * (hi.z - lo.z) / 2 * .9); M.add(h, '#ffffff', [0, 1, 0]); } }

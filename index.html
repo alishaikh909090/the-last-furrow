@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Last Furrow</title>
+<meta name="claude:search" content="A 3D story action game in the browser. You play Rook, a cartoon warrior whose sister has been forgotten by everyone but him. Twelve chapters with cutscenes, giant guardian bosses with bloody finishers, side missions, training, a shop, a forge, a skill tree and outfits across seven painted regions. Keyboard, mouse, gamepad and touch.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="The Last Furrow, an action adventure game"></canvas>
+<div id="lens" aria-hidden="true"></div>
+<svg id="cuts" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true"></svg>
+
+<div id="hud">
+  <div id="nums"></div>
+  <div id="bossbar"><div class="big" id="bname"></div><div class="bar"><i class="lag" id="blag"></i><i id="bhp"></i></div><div class="bar" id="poise"><i id="bpo"></i></div><div id="bhint"></div></div>
+  <div id="guard">Protect<div class="bar"><i id="ghp"></i></div></div>
+  <div id="me">
+    <div id="artb"><i class="ic" id="artic"></i><kbd>U</kbd></div>
+    <div id="vit"><div id="hpn"></div><div class="bar" id="mebar"><i class="lag" id="plag"></i><i id="php"></i></div><div id="breath" aria-label="Dodges left"><i></i><i></i><i></i></div><div id="stabar"><i id="sta"></i></div>
+      <div class="row"><span class="pip"></span><span class="pip"></span><span class="pip"></span><span id="seeds"></span></div></div>
+  </div>
+  <div class="purse hudp"><b class="coin" id="coins">0</b><b class="iron" id="iron">0</b></div>
+  <div id="wn"></div>
+  <canvas id="mini" width="352" height="352" aria-hidden="true"></canvas>
+  <div id="combo"></div><div id="obj"></div><div id="tip"></div><div id="mk"><i></i><span></span></div><div id="prompt"></div><div id="call" class="big"></div>
+</div>
+
+<div id="touch"><div id="stick"><i></i></div>
+<button data-a="light" style="right:92px;bottom:24px">Slash</button><button data-a="heavy" style="right:100px;bottom:102px">Special</button><button data-a="dodge" style="right:14px;bottom:58px">Dodge</button><button data-a="parry" style="right:22px;bottom:138px">Parry</button><button data-a="heal" style="right:176px;bottom:24px">Heal</button><button data-a="swap" style="right:260px;bottom:24px">Swap</button><button data-a="art" style="right:104px;bottom:180px">Art</button><button data-a="map" style="left:86px;bottom:176px;width:54px;height:54px">Map</button><button data-a="use" style="right:182px;bottom:102px">Use</button><button data-a="menu" style="left:22px;bottom:176px;width:54px;height:54px">Menu</button></div>
+
+<div id="art"><div id="arttext"></div></div>
+<div id="dlg" data-w=""><i class="ic" id="dpic"></i><div id="dname"></div><div id="dtext"></div></div>
+<button id="skip">Skip scene<kbd>X</kbd></button>
+<div id="tc"></div><div id="card"></div><div id="choice" role="dialog"></div><div id="menu" role="dialog"></div>
+<div id="toasts" aria-live="polite"></div>
+<div id="credits"><div><h2 class="big">The Last Furrow</h2><p><b>Rook</b>, slayer of breakfast</p><p><b>Wren</b>, who had it handled</p><p><b>Sen</b>, who kept the list</p><p><b>Yuna</b>, who has it in ink</p><p><b>Sir Brannoc</b>, once beaten</p><p><b>Pell</b>, terrible with horses</p><p><b>Caul</b>, walking slower</p><p><b>Isra</b>, who waited for him</p><p><b>Hilde</b>, who is still docking three days</p><p><b>Pim</b>, whose pie arrived hot</p><p><b>Nona</b> and <b>Tam</b>, and all five goats</p><p><b>Button</b>, in charge of cabbages</p><p><b>Old Furrow, Mossantler, Cinderhorn, Palemaw and Lanternback</b></p><br><p>And thirty-one people at one very long table.</p><br><h2 class="big">Thank you for playing</h2></div></div>
+
+<section class="on" id="title">
+  <div id="noren"><i></i><i></i><i></i><section>
+    <h1 class="big">The Last Furrow</h1>
+    <p>A bell rings in the north, and everyone forgets your sister. Everyone but you.</p>
+    <div class="row"><button id="cont" class="pri" hidden>Continue<small></small></button><button id="new" class="pri" disabled>Painting the valley…</button><button id="how">Controls</button></div>
+  </section></div>
+  <div id="keys" hidden></div>
+</section>
+<script>addEventListener('error',e=>{const b=document.getElementById('new');if(b&&b.disabled)b.textContent='Could not load. Please reload the page.'},true)</script>
+<script type="module" src="js/game.js"></script>
+</body>
+</html>
