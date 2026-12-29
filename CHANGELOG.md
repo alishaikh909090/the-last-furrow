@@ -1,3 +1,12 @@
+# The Last Furrow: versus (v17)
+
+- One against one: online through the room link, or two people on one computer (keyboard and arrows, or gamepads). First to three rounds.
+- Both fighters run the same combat code: strings, heavy chains, swaps, parries, guard, dodges, knockdowns. Same health and the same two weapons, with a new pair every round. No arts, healing or charged signature moves.
+- The fourth hit in a row knocks down, so nobody is held forever. A parry leaves the other one open.
+- The online guest gets parry, guard and swap (they do not have these in co-op) and a slightly longer parry window, because their input has to travel.
+- If the friend disappears for eight seconds the match ends.
+- Checked with bots: sixteen local matches (9 to 7), full online matches between two browsers, rematch, disconnect. Not yet checked between two real computers.
+
 # The Last Furrow: weapons, minds and a breakable valley (v16)
 
 Backup of the version before this update: the commit before this one (v15).
