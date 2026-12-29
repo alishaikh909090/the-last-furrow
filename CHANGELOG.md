@@ -1,3 +1,18 @@
+# The Last Furrow: The Look of a Fight (v20)
+
+Backup of the version before this update: the commit before this one (v19).
+
+- A struck enemy no longer turns into white paper. The wound glows, the edge of the body lights up, and it cools.
+- Blade trails follow the real path of the edge in a smooth curve, with streaks and a bright rim. Enemy blades leave them too: red when the blow cannot be parried.
+- Sparks are thin, hot, bounce off the ground and cool from white to red. They give off light.
+- Hits, parries and glints are soft light instead of flat star shapes.
+- Speed lines are gone. A perfect parry pulls the picture toward the middle instead; the fighters stay sharp.
+- Steel is smooth and dark and reflects the sky, with a streak of light that moves.
+- Fighters have a light on their edge, so they stand out from the field. The field behind steps back: darker, softer.
+- The camera stands closer in fights.
+- Dust is soft, dirt flies as clods, blood is darker, and all of it takes the light of the place.
+- Measured cost of drawing a fight: about the same as before.
+
 # The Last Furrow: Three Great Foes (v19)
 
 Backup of the version before this update: the commit before this one (v18).
