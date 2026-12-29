@@ -61,7 +61,7 @@ H.arena = (k, o = {}) => { if (!KIND[k]) return; const c = o.at || p.pos; A = { 
 H.arenaOff = () => { A = null; wall.visible = false; G.ring = null; patches.length = 0; post.uDark.value = 0; G.darkA = 0; };
 const TQ = []; const after = (t, f) => TQ.push({ t, f });
 const near = (r0, r1, lead = .5) => { const a = rnd(TAU), r = rnd(r0, r1); return [p.pos.x + p.vx * lead + Math.sin(a) * r, p.pos.z + p.vz * lead + Math.cos(a) * r]; };
-H.burnAt = (x, z, r = 1.7, d = 3.4, dm = 9) => { if (patches.length > 11) patches.shift(); patches.push({ x, z, r, t: d, dm }); stamp(x, z, r * 2.4, r * 2.4, rnd(TAU), 1, 1, .9); };
+H.fireAt = (x, z) => patches.some(q => Math.hypot(q.x - x, q.z - z) < q.r); H.burnAt = (x, z, r = 1.7, d = 3.4, dm = 9) => { if (patches.length > 11) patches.shift(); patches.push({ x, z, r, t: d, dm }); stamp(x, z, r * 2.4, r * 2.4, rnd(TAU), 1, 1, .9); };
 H.pattern = (k, at, dmg, fx) => { // big telegraphed spells, shared by every boss
   const x = at.x, z = at.z, to = Math.atan2(p.pos.x - x, p.pos.z - z), hz = (a, c, r, d, q) => H.hazard(a, c, r, d, dmg, fx, q);
   if (k === 'bolts') for (let i = 0; i < 7; i++) after(i * .34, () => { const [a, c] = near(0, i % 2 ? 2.6 : .3); hz(a, c, 2.1, .85); });

@@ -1,3 +1,24 @@
+# The Last Furrow: Where It Lands (v24)
+
+Backup of the version before this update: the commit before this one (v23).
+
+**Faces and clothes**
+- Everyone has a face of their own: jaw, nose, eyes, brows, age, stubble, freckles. Lips take the shape of the voice.
+- Mud and scratches stay on clothes and armour during a fight. Rain and the village wash them off.
+
+**World**
+- A real sea with waves, breakers and foam at Lanternport and the Salt Shore.
+- Real hills with trees around the closed places, and clouds that drift and throw shadows.
+- Planks, bricks and plaster on every building, and light from inside.
+
+**Fighting**
+- Hits count where they land. Legs: he limps and stops leaping. Arm: he drops his weapon. Head: he is dazed. Kicks and spins go for the legs, blows from the air for the head. Bosses feel it less.
+- A group has a leader, marked in gold. Some hold you in front, some walk round behind you, archers stay away, and he sends two at once. Bring him down and the others lose heart.
+- Grab and throw (E in a fight, or O): into walls, fires, the sea, or each other.
+- Style from D to S. Variety raises it, repeating yourself and getting hit lowers it. More coins at A and S.
+- A bow from chapter three on (hold Y): a quick shot for the legs, a full one for the head, a longer pull lights the tip. Six arrows; they come back with time and kills.
+- Not in versus, duels or practice. A guest in an online room cannot grab or shoot.
+
 # The Last Furrow: Stone, Leaves and Lamplight (v23)
 
 Backup of the version before this update: the commit before this one (v22).
