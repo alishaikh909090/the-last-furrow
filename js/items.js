@@ -20,8 +20,11 @@ export const WEAPONS = {
   feast: { name: 'Feast Day', cls: 'scythe', dmg: 54, po: 7.4, price: 0, story: 1, found: 'orchard', desc: 'It was hung with lamps once. One of them is still lit.' },
   thirty: { name: 'Thirty-One', cls: 'sword', dmg: 54, po: 7, price: 0, story: 1, found: 'steps', desc: 'One red notch for every step somebody was afraid to take.' },
   flank: { name: 'The Left Flank', cls: 'spear', dmg: 52, po: 7, price: 0, story: 1, found: 'grave', desc: 'A standard on a spear. People stand up straighter near it.' },
+  birds: { name: 'Silver Birds', cls: 'fangs', dmg: 50, po: 4.6, price: 0, story: 1, wren: 1, desc: 'Wren made them the winter before. She said they were for decoration.' },
   tide: { name: 'Both Ways', cls: 'great', dmg: 64, po: 12, price: 0, story: 1, desc: 'An oar with an edge. Somebody has written WAIT FOR THEM on the shaft.' },
   morrow: { name: 'The Last Pour', cls: 'scythe', dmg: 66, po: 9, price: 0, story: 1, desc: "A founder's ladle. It is still warm, and it no longer wants anything." },
+  rule: { name: 'The Straight Edge', cls: 'long', dmg: 67, po: 8, price: 0, story: 1, desc: 'Marked in paces along one side. Somebody has scratched EDDA over the nine.' },
+  nib: { name: 'The First Draft', cls: 'spear', dmg: 68, po: 9, price: 0, story: 1, desc: 'It wants to draw a straight line. It has stopped insisting.' },
   oath: { name: 'Oathkeeper', cls: 'sword', dmg: 60, po: 8, price: 0, story: 1, desc: 'A sword that remembers every name spoken over it.' }
 };
 const R = ['#f2b98a', '#e8682a'], E = ['#ffffff', '#2a1a24', '#ffe08a', '#2f8f8a', '#ee8a72', '#d9596a'];
@@ -38,6 +41,7 @@ export const OUTFITS = {
   courier: { name: "Courier's Red", price: 0, story: 1, found: 'pass', dodge: .14, coin: .2, desc: 'Made for somebody who was always almost late. Longer dodge, +20% coins.', parts: ['body', 'head', 'hairHero', 'belt', 'coat', 'scarf', 'wraps', 'knees', 'pouches', 'braid'], pal: P('#8a2f2a', '#2e2a30', '#5a3e2c', '#b9b2a4', '#d8a84a', '#e8dcc0') },
   river: { name: 'Riverborn', price: 0, story: 1, found: 'falls', hp: 15, soul: .35, desc: 'Never dry, never cold. +15 health, spirit fills 35% faster.', parts: ['body', 'head', 'hairHero', 'belt', 'robe', 'train', 'wraps', 'pouches', 'braid', 'sash'], pal: P('#3f7f98', '#7fb8c8', '#24485c', '#b8dce4', '#bfe8f0', '#6fb0c4') },
   moonrobe: { name: 'Moonwell Robe', price: 0, story: 1, found: 'moonwell', dmg: .08, soul: .2, desc: 'It throws a shadow at night. +8% damage, spirit fills 20% faster.', parts: ['body', 'head', 'hairHero', 'belt', 'robe', 'hood', 'cape', 'gaunt', 'pouches', 'sash'], pal: P('#2c3a66', '#c4d0ea', '#262c48', '#a8b8dc', '#dfe8ff', '#1f2a52') },
+  chart: { name: "Mapmaker's Coat", price: 0, story: 1, hp: 30, dmg: .08, dodge: .06, desc: 'There is a village on the left sleeve. It is yours. +30 health, +8% damage.', parts: ['body', 'head', 'hairHero', 'belt', 'mapcoat', 'scrolls', 'wraps', 'knees', 'braid'], pal: P('#d9cdb0', '#2f3a5a', '#4a3426', '#9aa2ac', '#b98a34', '#a8322c') },
   salt: { name: "Ferryman's Oilskin", price: 0, story: 1, hp: 35, dodge: .08, desc: 'Smells of salt and patience. +35 health, longer dodge.', parts: ['body', 'head', 'hairHero', 'belt', 'oilcoat', 'gaunt', 'knees', 'braid', 'straps'], pal: P('#3f4a44', '#6a5a3a', '#4a3a2c', '#8d979a', '#c79a4c', '#3f4a44') },
   bell: { name: 'Bellbreaker', price: 0, story: 1, hp: 30, dmg: .1, desc: 'Cast from the last bell. +30 health, +10% damage.', parts: ['body', 'head', 'hairHero', 'belt', 'plate', 'pauldrons', 'gaunt', 'knees', 'coat', 'scarf', 'braid', 'filigree'], pal: P('#1f2a44', '#1a2036', '#3a2a3a', '#46b8a8', '#ffd98a', '#ff5a4a') }
 };

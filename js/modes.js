@@ -11,7 +11,7 @@ const COST = [['husk', 1, 0], ['lancer', 1.5, 0], ['archer', 1.6, 2], ['shield',
 const BOSS = ['captain', 'twin', 'brannoc', 'sen', 'caul', 'hollow'], PLACES = ['fields', 'ember', 'mistwood', 'frost', 'citadel', 'marsh'];
 export const best = () => (S.best ??= { arena: null, rush: null });
 export const fmt = t => `${t / 60 | 0}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
-export const RUSH = [['boar', 'fields', 1], ['stag', 'mistwood', 2], ['ram', 'ember', 4], ['twin', 'ember', 5], ['brannoc', 'village', 4], ['bear', 'frost', 7], ['toad', 'marsh', 8], ['sen', 'fields', 10], ['captain', 'citadel', 10], ['caul', 'citadel', 11], ['hollow', 'citadel', 12], ['ferry', 'saltshore', 14], ['vesper', 'foundry', 16]];
+export const RUSH = [['boar', 'fields', 1], ['stag', 'mistwood', 2], ['ram', 'ember', 4], ['twin', 'ember', 5], ['brannoc', 'village', 4], ['bear', 'frost', 7], ['toad', 'marsh', 8], ['sen', 'fields', 10], ['captain', 'citadel', 10], ['caul', 'citadel', 11], ['hollow', 'citadel', 12], ['ferry', 'saltshore', 14], ['vesper', 'foundry', 16], ['numb', 'lanternport', 18], ['oriel', 'whitepage', 20]];
 export const rushList = () => RUSH.filter(r => S.ng || S.ch >= r[2]);
 const heal = f => { p.hp = Math.min(p.max, p.hp + p.max * f); };
 function place(X, id) { const pick = X.rng ? a => a[X.rng() * a.length | 0] : Pick; H.arenaOff(); X.setRegion(id); G.wx = pick([null, null, 'rain', null]); G.tod = G.region.night ? null : pick(['day', 'dusk', 'night', 'dawn']); if (id === 'frost' && G.wx) G.wx = 'snowfall'; X.g.hero(0, -4, 0); G.armed = true; }

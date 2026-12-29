@@ -1,5 +1,5 @@
 // The three great foes of the Long Valley, and what is hidden in the other nine regions.
-import { cast } from './north.js';
+import { cast as north } from './north.js'; import { cast as east } from './east.js'; const cast = (...a) => north(...a) || east(...a);
 import { G, TAU, PI, rnd, v3, emit, star, flash, sfx, dust } from './world.js';
 import { H, p } from './beast.js';
 import { S, dressHero } from './actors.js';

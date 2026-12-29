@@ -5,7 +5,7 @@ import { S, FOES, units, live, collide, after, power } from './actors.js';
 import { CO } from './coop.js';
 import { brush } from './ink.js';
 import { LK } from './tricks.js';
-export const PAIRS = [['brannoc', 'fields', 1], ['captain', 'citadel', 3], ['twin1', 'ember', 5], ['sen', 'mistwood', 7], ['lord', 'frost', 8], ['mere', 'marsh', 9], ['stone', 'ember', 10], ['caul', 'citadel', 11], ['ferry', 'saltshore', 14], ['vesper', 'foundry', 15]];
+export const PAIRS = [['brannoc', 'fields', 1], ['captain', 'citadel', 3], ['twin1', 'ember', 5], ['sen', 'mistwood', 7], ['lord', 'frost', 8], ['mere', 'marsh', 9], ['stone', 'ember', 10], ['caul', 'citadel', 11], ['ferry', 'saltshore', 14], ['vesper', 'foundry', 15], ['numb', 'lanternport', 18], ['oriel', 'whitepage', 19]];
 const T1 = { twin1: ['twin', 'The Threshing Twin'] }; export const pairName = id => T1[id]?.[1] || FOES[id].name; export const HARD = [['Steady', 'Room for mistakes', .8], ['Hard', 'The way it is meant to be', 1.05], ['Cruel', 'No room at all', 1.35]];
 const other = q => q === p ? CO.u : p, up = () => CO.on && CO.u && CO.u.st !== 'down' && CO.u.hp > 0;
 let D = null; export const duoOff = () => { D = null; G.duo = 0; };

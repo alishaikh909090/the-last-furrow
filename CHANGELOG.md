@@ -1,3 +1,25 @@
+# The Last Furrow: There Is an East (v22)
+
+Backup of the version before this update: the commit before this one (v21.1).
+
+**Story part three: four new chapters**
+- There Is an East, The Town of Lamps, The White Page, Here Be People. A mapmaker has left Goldmere off the map, and whatever is off the map goes white.
+- Two new places, two new bosses, a new enemy that folds itself away, a new ending with a choice, 128 voiced lines, two weapons and a coat.
+
+**Fighting**
+- Weapon pairs: swap with Q after two cuts and both weapons strike in one move. A different one for every pair.
+- Bosses break: helmets, armour and capes come off, and then the weapon. A broken boss takes more damage and moves faster.
+- Learn from enemies: beat one of the six trick enemies eight times and its trick is yours, on V. Choose it in Gear, Tricks.
+- Play as Wren: C changes over in a fight. She has her own moves, and together they have a finisher. From chapter 13.
+- Weather: lightning looks for steel, everybody slides on snow, rain puts fire out.
+- Motion blur when the camera turns fast. Off switch in Settings.
+
+**World**
+- Go quietly: Z in the open world. E behind somebody ends it, K whistles, and a camp cleared unseen pays more.
+- Fight from the saddle: J cuts to either side, K charges, Space jumps.
+- The Night Post: a boss you have to chase down the road on Gerald. In Trials, from chapter 3.
+- The tower: fifty floors, a rule for almost every one, an owner on every tenth. In Trials.
+
 # The Last Furrow: Until the Road Gives Up (v21)
 
 Backup of the version before this update: the commit before this one (v20).

@@ -1,5 +1,8 @@
 // Who wears what. Colours fill numbered slots: skin, hair, primary, secondary, leather, metal, accent, eye white, dark, glow, iris, blush, tongue, scarf/cape, horn.
 export const CAST = {
+ "oriel": {"parts":["bodyF","headF","hairSlick","mapcoat","maphat","scrolls","lens","gaunt","earring"],"pal":["#e2b894","#2a2630","#e4d8ba","#2b3350","#4a3426","#8a8f98","#b98a34","#ffffff","#17151c","#8fa0ff","#4a5aa8","#d98a72","#b0505a","#a8322c","#cfc2a0"],"scale":1.0,"girth":0.97},
+ "numb": {"parts":["body","coat","numbermask","papercape","gaunt","collar","straps"],"pal":["#cfc4b0","#8a8478","#d8d0bf","#3a3a48","#4a4038","#8f949c","#9a8a5a","#f4efe4","#17151c","#e8e2d2","#000000","#000000","#000000","#a8322c","#cfc2a0"],"scale":1.0,"girth":1.04},
+ "blank": {"parts":["husk","numbermask","papercape","belt"],"pal":["#cbbf9f","#a89a78","#d8d0bf","#4a4a58","#5a5048","#8f949c","#8a7a5a","#f4efe4","#17151c","#e8e2d2","#000000","#000000","#000000","#a8322c","#cfc2a0"],"scale":1.04,"girth":0.88},
  "shade": {"parts":["husk","grassback","porcelain"],"pal":["#c9a873","#8a8a4a","#4a5a34","#6d7a42","#5a4a30","#6b6a70","#8f8a4c","#e9e2d2","#1c1614","#ff5a4a","#000000","#000000","#000000","#a8242c","#cfc6a8"],"scale":1.0,"girth":0.9},
  "ward": {"parts":["husk","robe","halo","talis","straps"],"pal":["#c9a873","#e2b24a","#7a3f22","#c08a3c","#4a2f22","#8a7a5a","#d9a94c","#efe4c8","#2a1a1a","#ffd06a","#000000","#000000","#000000","#8f3a24","#f0dfb8"],"scale":1.12,"girth":1.0},
  "mirror": {"parts":["husk","mirrorface","coat","belt","collar","pouches"],"pal":["#b8a888","#a89a78","#22262e","#343b48","#3a3036","#cfd8e0","#aeb8c4","#ffffff","#14141a","#dfeaff","#000000","#000000","#000000","#39414e","#cfc2a8"],"scale":1.1,"girth":0.98},
