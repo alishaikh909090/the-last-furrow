@@ -1,3 +1,23 @@
+# The Last Furrow: Stone, Leaves and Lamplight (v23)
+
+Backup of the version before this update: the commit before this one (v22).
+
+**Ground**
+- Flagstones with cracks and moss in the citadel, Lanternport, the Foundry and other stone places, cracked salt on the Salt Shore, pebbles on the roads, fallen leaves, wind-blown snow, drawn lines on the White Page.
+- Fixed: in the closed arenas the fine detail on the ground near you was never drawn.
+
+**Trees**
+- New crowns with real leaf shapes, sunlight through the leaves, and gusts of wind that cross the valley.
+
+**Light**
+- Lanterns, fires, forges and windows light the ground, the walls and whoever walks past. Strongest at night.
+
+**Gerald**
+- A new model with wool, horns, saddle and beard, and legs that walk, trot, gallop and jump. Every other goat too.
+
+**Pictures**
+- All story paintings made again with the new look.
+
 # The Last Furrow: There Is an East (v22)
 
 Backup of the version before this update: the commit before this one (v21.1).
