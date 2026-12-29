@@ -1,3 +1,33 @@
+# The Last Furrow: the Long Valley (v18)
+
+Backup of the version before this update: the commit before this one (v17).
+
+## The land
+- One connected valley, 1024 by 1024 metres. About 788,000 square metres can be walked, against about 74,000 before: a little over ten times.
+- The seven old regions are in it, unchanged and in their places, with every mission where it was. Twelve new regions lie between and around them: Reedwater, the Drowned Terraces, the Green Sea, the Giants' Quarry, Hollowmarch Castle, the Toll Road, Crow Market, the Ashen Orchard, the Thousand Steps, the Weeping Falls, the Grave Winds and Moonwell Heights.
+- Real hills, mountains, rivers, two lakes and a waterfall. 33 roads, 12 bridges, 5 tunnels, 18 caves.
+- Every region has its own colours, light, plants, animals and weather, and they run into each other as you walk. No loading screens between them.
+- 37 new models made in Blender.
+
+## What there is to do
+- 257 places: 38 camps and forts, 18 caves, 19 stone circles with a riddle, 8 masters to duel, 16 lookouts, 11 traders, hamlets, ruins, ambushes, and 46 memories to read.
+- Twelve optional tales, one in each new region.
+- 36 hidden wind bells. 19 shrines to rest at and travel between.
+- Patrols and travellers on the roads, deer, hares, wolves, cranes and crows. Enemies who have not seen you go on with what they were doing.
+- A new map that is drawn as you walk.
+
+## How it runs
+- Fights are still worked out on level ground; the land is added when the picture is drawn. That is why the combat, the missions and old saves are untouched.
+- Scenery is built in blocks when you come near and let go behind you. Trees are drawn as instances at three levels of detail: full, simple, and a picture of the tree.
+- The middle of the world moves with you from region to region.
+- The download grew by about 1.3 MB.
+
+## Checked
+- A bot walked all 33 roads. Every one of the 257 places was visited and used, and all 12 tales and a stone riddle were played to the end.
+- All 12 chapters and 12 side missions, arena, boss rush, online co-op (also out in the open world), versus, touch, gamepad (simulated), an old save, and the offline copy.
+- In a software renderer the open world costs about a third to a half more per frame than the old regions did, and missions 10 to 20 percent more; the automatic quality setting still applies.
+- Not checked: real graphics cards, a real phone, Firefox and Safari.
+
 # The Last Furrow: versus (v17)
 
 - One against one: online through the room link, or two people on one computer (keyboard and arrows, or gamepads). First to three rounds.
