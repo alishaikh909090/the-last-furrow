@@ -1,4 +1,5 @@
 // Life between the places: camps, patrols, travellers, animals, riddles, caves, shrines and hidden bells.
+import { special } from './tricks.js';
 import { THREE, $, G, PI, TAU, clamp, lerp, damp, wrap, rnd, pick, v3, scene, emit, dust, stamp, star, flash, sfx, tone, noise, propGeo, propMat, inkMesh, U } from './world.js';
 import { H, p } from './beast.js';
 import { S, Unit, units, live, POSE, dressHero } from './actors.js';
@@ -34,7 +35,7 @@ const pay = (c, i, x, z) => { S.coins += c; S.iron += i; const [a, b] = L(x, z);
 const worth = () => 1 + S.ch * .16;
 /* ---------- each small place, while you are near it ---------- */
 const act = new Map(); const alive = a => a.u.filter(u => units.includes(u) && !['dead', 'gone'].includes(u.st));
-const GANG = () => { const c = S.ch; return pick([['husk', 'husk', 'husk'], ['husk', 'lancer', 'husk'], ['lancer', 'archer', 'husk'], c > 2 ? ['shield', 'husk', 'archer'] : ['husk', 'husk'], c > 3 ? ['priest', 'husk', 'husk'] : ['lancer', 'husk'], c > 4 ? ['brute', 'husk', 'husk'] : ['husk', 'husk', 'lancer'], c > 5 ? ['reaver', 'spearman', 'husk'] : ['husk', 'archer'], c > 7 ? ['knight', 'assassin', 'archer'] : ['lancer', 'lancer']]); };
+const GANG = () => { const c = S.ch; return pick([['husk', 'husk', 'husk'], ['husk', 'lancer', 'husk'], ['lancer', 'archer', 'husk'], c > 2 ? ['shield', 'husk', 'archer'] : ['husk', 'husk'], c > 3 ? ['priest', 'husk', 'husk'] : ['lancer', 'husk'], c > 4 ? ['brute', 'husk', 'husk'] : ['husk', 'husk', 'lancer'], c > 5 ? ['reaver', 'spearman', 'husk'] : ['husk', 'archer'], c > 7 ? ['knight', 'assassin', 'archer'] : ['lancer', 'lancer'], ...(c > 1 ? [['husk', special(c), 'lancer'], ['husk', 'husk', special(c)]] : []), ...(c > 6 ? [[special(c), 'spearman', special(c)]] : [])]); };
 const chest = (a, x, z, key, c, i) => { if (SW().t[key]) return; const m = obj('chest', x, z, 1, rnd(TAU)); a.m.push(m); a.p.push({ x, z, r: 2.1, l: 'Open the chest', f: () => { SW().t[key] = 1; m.position.y = -.35; pay(Math.round(c * worth()), i, x, z); E.save(); a.p = a.p.filter(q => q.k !== key); }, k: key }); };
 export const greatWon = (r, Z) => { const w = SW(); w.g[r] = 1; S.hpUp += 1; S.ptB = (S.ptB || 0) + 1; dressHero(); p.hp = p.max; give(Z.gift); S.coins += Math.round(900 * worth()); S.iron += 12; E.toast(`${thing(Z.gift).name} is yours. +10 health, +1 skill point`); G.bossName = null; startWander(); E.save(); };
 const DO = {

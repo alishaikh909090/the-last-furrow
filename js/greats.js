@@ -1,4 +1,5 @@
 // The three great foes of the Long Valley, and what is hidden in the other nine regions.
+import { cast } from './north.js';
 import { G, TAU, PI, rnd, v3, emit, star, flash, sfx, dust } from './world.js';
 import { H, p } from './beast.js';
 import { S, dressHero } from './actors.js';
@@ -24,7 +25,7 @@ export function give([k, id]) { if (k === 'w') { if (!(id in S.weapons)) S.weapo
 let old = null; const later = (t, f) => { const R = G.region, n = G.greatN; const go = () => { if (G.region === R && G.greatN === n && H.live() && G.combat) f(); }; Q.push({ t, go }); }, Q = [];
 export function stepGreat(dt) { for (let i = Q.length - 1; i >= 0; i--) if ((Q[i].t -= dt) <= 0) Q.splice(i, 1)[0].go(); }
 export const hookSpells = () => { if (old) return; old = H.pattern; H.pattern = spell; };
-const spell = (k, at, dmg, fx) => { const hz = (x, z, r, d, q) => H.hazard(x, z, r, d, dmg, fx, q), to = Math.atan2(p.pos.x - at.x, p.pos.z - at.z), s = Math.sin(to), c = Math.cos(to);
+const spell = (k, at, dmg, fx) => { if (cast(k, at, dmg, fx)) return; const hz = (x, z, r, d, q) => H.hazard(x, z, r, d, dmg, fx, q), to = Math.atan2(p.pos.x - at.x, p.pos.z - at.z), s = Math.sin(to), c = Math.cos(to);
   if (k === 'tide') { const d = Math.random() < .5 ? 1 : -1; for (let j = 0; j < 6; j++) { const g = Math.floor(rnd(1, 7)); later(j * .40, () => { for (let i = 0; i < 9; i++) if (i !== g && i !== g - 1) { const w = (i - 4) * 2.4, f = (j - 2.5) * 3.2 * d; hz(p.pos.x * .15 + at.x * .85 + c * f + s * w, p.pos.z * .15 + at.z * .85 - s * f + c * w, 1.35, .82, 1); } sfx.magic(); }); } } // the river comes across from the side, with one way through every wave
   else if (k === 'charge') for (let j = 0; j < 2; j++) later(j * 1.0, () => { for (let l = -3; l < 4; l++) if ((l + 8 + j) % 2) for (let i = 0; i < 7; i++) hz(at.x + s * (i * 2.5 - 2) + c * l * 2.2, at.z + c * (i * 2.5 - 2) - s * l * 2.2, 1.12, .9 + i * .05, 1); H.say(j ? '' : 'The garrison charges'); }); // lanes, then the lanes between them
   else if (k === 'quarry') for (let i = 0; i < 12; i++) later(i * .24, () => { const a = rnd(TAU), r = i % 3 ? rnd(2, 7) : .4, x = p.pos.x + p.vx * .4 + Math.sin(a) * r, z = p.pos.z + p.vz * .4 + Math.cos(a) * r; hz(x, z, 1.9, 1.0, i % 2); later(.86, () => { H.shatter?.('stele', x, z, a, 1.1); dust(x, z, 4, 1); }); }); // half a hillside

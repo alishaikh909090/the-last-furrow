@@ -1,5 +1,6 @@
 // The whole story. Each stage is [region, script]. A line is "who|emotion: words"; "~" is the narrator.
 // Objects inside a scene direct it: {cam}, {go:[who,x,z,speed]}, {emo:[who,emotion]}, {face:[who,other]}, {do:fn}, {wait:s}, {bell:1}
+import { PART2 } from './north.js';
 const E = -50, PIE = Math.PI;
 const trio = g => { g.actor('yuna', 2.2, E + 1.5, 0); g.actor('brannoc', -2.4, E + 1, 0); };
 const enter = (g, z = E) => { if (g.fresh) g.hero(0, z, 0); };
@@ -180,6 +181,7 @@ export const CHAPTERS = [
       yield* g.scene([{ cam: 'two yuna' }, 'yuna: Say your name.', 'wren|think: Wren. Who are you?', 'yuna|sad: Yuna. I have a book here. There is a page in it that I cannot read. I can only tell you that the ink will not dry.', 'wren|shock: ...Red. Something red, in the wheat.', 'yuna|happy: Yes. That is how it starts.', { cam: 'cu wren' }, 'wren|angry: He walks off and I spend half my life looking for him.', 'wren: Which way is north?']); g.hideHero(0); }
     g.give('outfit', 'bell'); yield* g.credits(); }]] }
 ];
+CHAPTERS.push(...PART2);
 function trioV(g) { g.actor('yuna', 2.4, 49, PIE); g.actor('brannoc', -2.4, 49.4, PIE); }
 function alliesV(g) { g.gone('yuna'); g.gone('brannoc'); const [x, z] = g.pos(); g.ally('yuna', x + 2, z + 2); g.ally('brannoc', x - 2, z + 2); }
 

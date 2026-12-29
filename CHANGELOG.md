@@ -1,3 +1,34 @@
+# The Last Furrow: Until the Road Gives Up (v21)
+
+Backup of the version before this update: the commit before this one (v20).
+
+**Ink mode**
+- Hit, parry and dodge to fill the brush next to your health. When it is full, press G (both sticks on a gamepad, "Ink" on a phone).
+- For nine seconds the world is black and white, every cut is a brush stroke, and one stroke at the end finishes what you painted. Each weapon class has its own colour.
+
+**Six new enemies, each with a trick**
+- Grass Husk: nearly invisible, circles round behind you.
+- Warding Monk: nothing hurts the one he shields until you reach him.
+- Mirror Husk: carries your weapon, copies your cuts, and catches you if you repeat the same button.
+- Chain Reaper: pulls you in. Parry the hook and the chain breaks.
+- Furrow Husk: swims under the ground and comes up where you stand.
+- The Seamstress: sews the fallen back together.
+
+**A new opening**
+- A new game starts thirty days later, in a fight. Every button is taught when it is needed, and time waits until you press it. Skip it from the pause menu.
+- The first download is less than half as large as before.
+
+**Two-player bosses** (Trials)
+- Ten bosses made for two, online or on one computer, in three difficulties. It watches one of you, the other hits harder from behind. One circle each. Lift each other up. The last blow only counts together.
+
+**Story, part two**
+- Chapters 13 to 16, after either ending: The Answering Bell, Until the Road Gives Up, The Founder, What a Bell Is For.
+- Two new places, the Salt Shore and the Foundry. Two new bosses, two weapons, one set of clothes, two endings. All of it is spoken.
+- Wren fights beside you.
+
+**Characters**
+- Finer skin, hair, cloth folds, mud and steel. Braids, sashes, straps, pouches, collars and engraved plate for the whole cast, and new portraits.
+
 # The Last Furrow: The Look of a Fight (v20)
 
 Backup of the version before this update: the commit before this one (v19).
