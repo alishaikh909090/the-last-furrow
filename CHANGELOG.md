@@ -1,3 +1,14 @@
+# The Last Furrow: Hands On (v24.1)
+
+Backup of the version before this update: the commit before this one (v24).
+
+**Grabbing, done again from the start**
+- He puts the sword away, lunges up to three metres and takes hold with both hands. The other one struggles.
+- Then you choose. J: a knee, up to three. K: over the shoulder and into the ground, and everyone close by is knocked away. E: one full turn, which clubs whoever stands near, and let go. Dodge: push him off. Do nothing and he throws.
+- The throw goes where you point, or at the nearest enemy.
+- The camera moves to the side so you can see it. Weapons no longer float beside a thrown enemy.
+- A missed grab leaves you open for a moment.
+
 # The Last Furrow: Where It Lands (v24)
 
 Backup of the version before this update: the commit before this one (v23).
