@@ -15,6 +15,9 @@ const X = {
   blaze: { lit: [1.10, .66, .46], shd: [.84, .52, .56], sky: [.62, .30, .24], fog: '#8a3a26', fm: .62, fk: 1.25, mist: .05, ray: .6, glow: 1 },
   veil: { lit: [.60, .92, .80], shd: [.58, .82, .84], sky: [.30, .56, .52], fog: '#3f8276', fm: .55, fk: 1.5, mist: .4, ray: .5, glow: 1 },
   dark: { lit: [.42, .50, .74], shd: [.44, .50, .72], sky: [.12, .16, .28], fog: '#1a2440', fm: .8, fk: 1.5, mist: .12, ray: .2, glow: 1 },
+  court: { lit: [.92, .95, 1], shd: [.95, .97, 1.02], sky: [.9, .92, .96], fk: 1.05, mist: .06, rain: .75, glow: 1, wind: 1.5 },
+  gale: { lit: [.74, .80, .98], shd: [.80, .84, 1.02], sky: [.6, .65, .78], fk: 1.2, mist: .1, ray: .5, rain: 1, glow: 1, wind: 7 },
+  crimson: { lit: [1.22, .52, .50], shd: [1.0, .50, .62], sky: [1.35, .42, .42], fog: '#4a1520', fm: .72, fk: 1.05, mist: .12, ray: .9, rain: .82, glow: .15, wind: 3 },
   blood: { lit: [1.02, .48, .46], shd: [.70, .40, .52], sky: [.56, .16, .20], fog: '#5c1f2e', fm: .7, fk: 1.2, mist: .1, ray: .9, glow: 1 }
 };
 for (const k in X) X[k] = { ...N, ...X[k] };

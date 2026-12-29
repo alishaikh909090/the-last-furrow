@@ -6,8 +6,8 @@
 <meta name="claude:search" content="A 3D story action game in the browser. You play Rook, a cartoon warrior whose sister has been forgotten by everyone but him. Twelve chapters with cutscenes, giant guardian bosses with bloody finishers, side missions, training, a shop, a forge, a skill tree and outfits across seven painted regions. Keyboard, mouse, gamepad and touch.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="css/game.css?v=e686c4d6">
-<script type="importmap">{"imports": {"./js/actors.js": "./js/actors.js?v=e686c4d6", "./js/audio.js": "./js/audio.js?v=e686c4d6", "./js/beast.js": "./js/beast.js?v=e686c4d6", "./js/cast.js": "./js/cast.js?v=e686c4d6", "./js/coop.js": "./js/coop.js?v=e686c4d6", "./js/fur.js": "./js/fur.js?v=e686c4d6", "./js/fx.js": "./js/fx.js?v=e686c4d6", "./js/game.js": "./js/game.js?v=e686c4d6", "./js/gore.js": "./js/gore.js?v=e686c4d6", "./js/items.js": "./js/items.js?v=e686c4d6", "./js/modes.js": "./js/modes.js?v=e686c4d6", "./js/net.js": "./js/net.js?v=e686c4d6", "./js/regions.js": "./js/regions.js?v=e686c4d6", "./js/sig.js": "./js/sig.js?v=e686c4d6", "./js/story.js": "./js/story.js?v=e686c4d6", "./js/titans.js": "./js/titans.js?v=e686c4d6", "./js/ui.js": "./js/ui.js?v=e686c4d6", "./js/voices.js": "./js/voices.js?v=e686c4d6", "./js/vs.js": "./js/vs.js?v=e686c4d6", "./js/wild.js": "./js/wild.js?v=e686c4d6", "./js/world.js": "./js/world.js?v=e686c4d6"}}</script>
+<link rel="stylesheet" href="css/game.css?v=9966c4cb">
+<script type="importmap">{"imports": {"./js/actors.js": "./js/actors.js?v=9966c4cb", "./js/audio.js": "./js/audio.js?v=9966c4cb", "./js/beast.js": "./js/beast.js?v=9966c4cb", "./js/cast.js": "./js/cast.js?v=9966c4cb", "./js/coop.js": "./js/coop.js?v=9966c4cb", "./js/duel.js": "./js/duel.js?v=9966c4cb", "./js/fur.js": "./js/fur.js?v=9966c4cb", "./js/fx.js": "./js/fx.js?v=9966c4cb", "./js/game.js": "./js/game.js?v=9966c4cb", "./js/gore.js": "./js/gore.js?v=9966c4cb", "./js/items.js": "./js/items.js?v=9966c4cb", "./js/modes.js": "./js/modes.js?v=9966c4cb", "./js/net.js": "./js/net.js?v=9966c4cb", "./js/regions.js": "./js/regions.js?v=9966c4cb", "./js/sig.js": "./js/sig.js?v=9966c4cb", "./js/story.js": "./js/story.js?v=9966c4cb", "./js/titans.js": "./js/titans.js?v=9966c4cb", "./js/ui.js": "./js/ui.js?v=9966c4cb", "./js/voices.js": "./js/voices.js?v=9966c4cb", "./js/vs.js": "./js/vs.js?v=9966c4cb", "./js/wild.js": "./js/wild.js?v=9966c4cb", "./js/world.js": "./js/world.js?v=9966c4cb"}}</script>
 </head>
 <body>
 <canvas id="c" tabindex="0" aria-label="The Last Furrow, an action adventure game"></canvas>
@@ -44,14 +44,14 @@
   <div id="noren"><i></i><i></i><i></i><section>
     <h1 class="big">The Last Furrow</h1>
     <p>A bell rings in the north, and everyone forgets your sister. Everyone but you.</p>
-    <div class="row"><button id="vs" class="pri" hidden></button><button id="cont" class="pri" hidden>Continue<small></small></button><button id="new" class="pri" disabled><span>Loading</span><i></i></button><button id="day" hidden>Daily challenge</button><button id="how">Controls</button></div>
+    <div class="row"><button id="vs" class="pri" hidden></button><button id="cont" class="pri" hidden>Continue<small></small></button><button id="new" class="pri" disabled><span>Loading</span><i></i></button><button id="duel" hidden>Duel in the rain<small>new</small></button><button id="day" hidden>Daily challenge</button><button id="how">Controls</button></div>
   </section></div>
   <div id="keys" hidden></div>
 </section>
 <script>addEventListener('error',e=>{const b=document.getElementById('new');if(b&&b.disabled)b.textContent='Could not load. Please reload the page.'},true)</script>
 <script type="module">/*boot*/
 const n = document.getElementById('new'), t = n.firstChild, bar = n.lastChild, go = p => { if (!n.disabled) return; t.textContent = p < 1 ? `Loading ${Math.floor(p * 100)}%` : 'Painting the valley…'; n.style.setProperty('--p', p); }; go(0);
-try { const r = await fetch('js/models.js'); if (r.ok && r.body) { const d = r.body.getReader(); let k = 0; for (;;) { const q = await d.read(); if (q.done) break; k += q.value.length; go(Math.min(.99, k / 8382591)); } } } catch {} go(1); await new Promise(f => setTimeout(f, 30));
+try { const r = await fetch('js/models.js'); if (r.ok && r.body) { const d = r.body.getReader(); let k = 0; for (;;) { const q = await d.read(); if (q.done) break; k += q.value.length; go(Math.min(.99, k / 9123913)); } } } catch {} go(1); await new Promise(f => setTimeout(f, 30));
 import('./js/game.js').catch(e => { console.error(e); t.textContent = 'Could not load. Please reload the page.'; });/*end*/</script>
 </body>
 </html>
