@@ -16,6 +16,9 @@ const X = {
   veil: { lit: [.60, .92, .80], shd: [.58, .82, .84], sky: [.30, .56, .52], fog: '#3f8276', fm: .55, fk: 1.5, mist: .4, ray: .5, glow: 1 },
   dark: { lit: [.42, .50, .74], shd: [.44, .50, .72], sky: [.12, .16, .28], fog: '#1a2440', fm: .8, fk: 1.5, mist: .12, ray: .2, glow: 1 },
   court: { lit: [.92, .95, 1], shd: [.95, .97, 1.02], sky: [.9, .92, .96], fk: 1.05, mist: .06, rain: .75, glow: 1, wind: 1.5 },
+  hush: { fk: 1, mist: .06, snow: .28, glow: 1, wind: .6 }, flurry: { lit: [.86, .90, 1.04], shd: [.88, .92, 1.04], sky: [.7, .76, .88], fk: 1.3, mist: .14, ray: .5, snow: .7, glow: 1, wind: 4 }, whiteout: { lit: [.80, 1.0, 1.24], shd: [.80, .98, 1.2], sky: [.5, .7, .95], fog: '#5f86a4', fm: .6, fk: 1.9, mist: .3, ray: .2, snow: 1, glow: .7, wind: 9 },
+  cinder: { fk: 1, glow: 1, wind: 1 }, blazing: { lit: [1.16, .86, .66], shd: [1.0, .82, .84], sky: [1.2, .8, .66], fog: '#7a3a20', fm: .4, fk: 1.1, mist: .1, glow: 1, wind: 3 }, inferno: { lit: [1.36, .84, .58], shd: [1.12, .7, .66], sky: [1.6, .8, .5], fog: '#6a2a18', fm: .5, fk: 1.2, mist: .2, ray: 1.2, glow: 1, wind: 5 },
+  highmoon: { fk: 1, glow: 1, wind: 1 }, mistwalk: { lit: [.84, .84, 1.02], shd: [.86, .84, 1.02], sky: [.7, .68, .85], fk: 1.9, mist: .4, ray: .8, glow: 1, wind: 2 }, eclipse: { lit: [.86, .62, 1.14], shd: [.82, .62, 1.1], sky: [.5, .3, .8], fog: '#2c1c4c', fm: .75, fk: 1.3, mist: .25, ray: .3, glow: .8, wind: 4 },
   gale: { lit: [.74, .80, .98], shd: [.80, .84, 1.02], sky: [.6, .65, .78], fk: 1.2, mist: .1, ray: .5, rain: 1, glow: 1, wind: 7 },
   crimson: { lit: [1.22, .52, .50], shd: [1.0, .50, .62], sky: [1.35, .42, .42], fog: '#4a1520', fm: .72, fk: 1.05, mist: .12, ray: .9, rain: .82, glow: .15, wind: 3 },
   blood: { lit: [1.02, .48, .46], shd: [.70, .40, .52], sky: [.56, .16, .20], fog: '#5c1f2e', fm: .7, fk: 1.2, mist: .1, ray: .9, glow: 1 }
