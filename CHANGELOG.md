@@ -1,3 +1,11 @@
+# The Last Furrow: movement and faces (v15)
+
+- Weapons: ten new recorded strikes (CMU motion capture and the Quaternius library). Long blades use real two-handed swordplay, and every weapon class now has its own string.
+- The second hand holds the shaft or hilt on every two-handed weapon, for the hero and for enemies.
+- Animal guardians: sprung joints that arrive late and settle, bodies that lean into speed and turns and dip over each step, breathing.
+- Faces rebuilt: human eyes, nose, lips and jaw, skin detail. Cloth hangs in folds.
+- Cutscene close-ups are nearer. Portraits and paintings redone.
+
 # The Last Furrow: dark update (v14)
 
 Backup of the version before this update: commit 9ea354c.
@@ -26,6 +34,6 @@ Backup of the version before this update: commit 9ea354c.
 - New title screen in the rain, dark HUD and menus.
 
 ## Known limits
-- Only free motion capture is used, so some moves are shared between weapons.
-- Animal guardians still use hand-made movement.
+- Only free motion capture is used, so finishers and a few cuts are still shared between weapons.
+- Animal guardians are moved by physics-like code, not by recorded animals.
 - No ray tracing: reflections only show what is already on screen.

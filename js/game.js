@@ -99,7 +99,7 @@ const clear = (e, l) => { for (const s of G.solids?.() || []) { const dx = l.x -
 function setShot(kind, A, B) { // A: subject, B: other person
   const k = kind.split(' ')[0]; shot.on = true; shot.t = 0; shot.fov = 36; const a = A.pos, ay = headY(A), sc = A === p ? 1 : A.rig.scale; let best = null;
   for (const s of [sSide, -sSide]) { let e, l; const yaw = A.yaw, f = v3(Math.sin(yaw), 0, Math.cos(yaw)), r = v3(f.z, 0, -f.x);
-    if (k === 'cu') { e = a.clone().addScaledVector(f, 1.62 * Math.max(sc, .8)).addScaledVector(r, s * .74); e.y = ay + .03; l = a.clone().setY(ay - .085).addScaledVector(r, -s * .15); }
+    if (k === 'cu') { e = a.clone().addScaledVector(f, 1.38 * Math.max(sc, .8)).addScaledVector(r, s * .74); e.y = ay + .03; l = a.clone().setY(ay - .085).addScaledVector(r, -s * .15); }
     else if (k === 'low') { e = a.clone().addScaledVector(f, 1.35 * sc + .35).addScaledVector(r, s * .85); e.y = .55; l = a.clone().setY(ay * .87); }
     else if (k === 'wide') { const m = B && B !== A ? a.clone().add(B.pos).multiplyScalar(.5) : a.clone(); e = m.clone().addScaledVector(f, 3.4).addScaledVector(r, s * 6.4); e.y = 2.4; l = m.setY(.95); shot.fov = 40; }
     else if (k === 'beast') { const g = v3(Math.sin(b.yaw), 0, Math.cos(b.yaw)), rr = v3(g.z, 0, -g.x); e = b.pos.clone().addScaledVector(g, 7).addScaledVector(rr, s * 4.6); e.y = 1.5; l = b.pos.clone().addScaledVector(g, 1).setY(1.3); shot.fov = 42; }
