@@ -15,7 +15,7 @@ const settle = dt => { for (const q in b.T) sprung(b.q, q, b.T[q], b.k, dt); };
 const turn = (r, dt) => { const a = wrap(Math.atan2(p.pos.x - b.pos.x, p.pos.z - b.pos.z) - b.yaw); b.yaw += clamp(a, -r * dt, r * dt); return a; };
 const dist = () => Math.hypot(p.pos.x - b.pos.x, p.pos.z - b.pos.z);
 const glint = red => { star(TITANS.cur.eye().add(v3(0, .5, 0)), 3.6, red ? '#e01c2c' : '#ffc22e', 0, .42); sfx.glint(red); };
-const rest = t => { b.string = false; b.wait = t * (b.phase > 1 ? .6 : 1); setB('idle'); };
+const rest = t => { b.string = false; b.wait = t * (b.phase > 1 ? (b.hp < b.max * .22 && H.df?.().more ? .42 : .6) : 1); setB('idle'); };
 const fast = () => b.phase > 1 ? 1.2 : 1;
 const hot = () => b.cf.fx === 'fire' ? 1 : 0;
 const choose = L => { if (b.phase > 1 && !(b.ultT > G.t) && Math.random() < .5) { b.last = 'ult'; b.n = 0; setB('ult'); return; } L = L.filter(x => x[0] !== b.last); let r = rnd(L.reduce((s, x) => s + x[1], 0)); for (const [k, w] of L) if ((r -= w) <= 0) { b.last = k; b.n = 0; b.side = pick([-1, 1]); setB(k); return; } };

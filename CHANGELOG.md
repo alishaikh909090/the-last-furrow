@@ -1,3 +1,45 @@
+# The Last Furrow: weapons, minds and a breakable valley (v16)
+
+Backup of the version before this update: the commit before this one (v15).
+
+## Combat
+- 26 new weapon forms: each of the seven weapon classes has its own J K, K K, K K K and swap entrance, and four have a new J J J K.
+- The edge of the weapon now decides who is hit, where and when: its path is checked five times per frame. A near miss inside the arc still counts, a few hundredths of a second later.
+- The weapon is turned onto the target as it lands, so blows meet bodies. Each weapon class stops time for its own length.
+- Swap works in the middle of combos and right after a parry in the story too. Each weapon answers a parry with its own cut.
+- Armoured enemies reel at half posture. Cuts push along the direction the blade was moving.
+- A second execution for every weapon class.
+
+## Animation
+- Thirteen new recorded clips (CMU take 02_08 and Quaternius UAL): wide scythe cuts, real spear thrusts, slides, shield bash.
+- Moves flow into each other with the speed the body had, instead of fading from a frozen pose. Standing feet stay planted.
+- With a target locked, hero and enemies step sideways and back with their shoulders on the opponent.
+
+## Bosses
+- They remember what you lean on (parry, dodge, quick cuts, distance) and choose against it.
+- Counter stances for Orrin, Brannoc, Sen and Caul: quick cuts are thrown back, a heavy cut breaks the stance, waiting it out gives an opening.
+- A third phase in the last quarter (Normal and Hard), with new strings and two new ground patterns that always leave a way through.
+- Some tear scenery loose and throw it. A well-timed cut or parry sends it back.
+- Each human boss has a filmed entrance. Any attack or dodge skips it, and retries are short.
+
+## Camera
+- Lock-on with a mark that shows posture: Tab, stick click or the Lock button. X, Z, the wheel, a flick or a swipe changes target.
+- The camera stops at walls, pillars and trees, and moves more softly between walking and fighting.
+
+## World and picture
+- Crates, fences, flags, lanterns, gravestones and pillars break into pieces of their own models. Pieces hurt enemies behind them, and lanterns set the ground on fire.
+- Faces: effort, shouting, pain, cold focus, closed eyes in death, moving eyes. Heads turn toward whoever matters.
+- Rings where raindrops hit the wet ground.
+
+## Loading and memory
+- Models are one compressed binary file: 4.9 MB instead of 10.3 MB, and about half the memory for scenery and models.
+- People use a lighter model for shadows and when far away.
+
+## Not covered
+- Tested with scripts and bots in a software-rendered browser: keyboard, mouse, a simulated gamepad, touch, local and online co-op, old saves. Not tested on a physical gamepad, a real phone, Firefox or Safari.
+- The five animal guardians keep their earlier move sets; only their last quarter is faster.
+- Lock-on is not available to the guest in online co-op.
+
 # The Last Furrow: movement and faces (v15)
 
 - Weapons: ten new recorded strikes (CMU motion capture and the Quaternius library). Long blades use real two-handed swordplay, and every weapon class now has its own string.
