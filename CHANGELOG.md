@@ -1,3 +1,23 @@
+# The Last Furrow: Three Great Foes (v19)
+
+Backup of the version before this update: the commit before this one (v18).
+
+## Three great foes in the open valley
+- Lord Edric of Hollowmarch waits on his throne in the castle. In his second phase the ground burns and his garrison charges in lanes.
+- The Weeping One floats beside the falls. The river crosses the field in waves, with one way through each.
+- The Unfinished Man kneels in the Giants' Quarry, two and a half times your height. He throws half a hillside.
+- Each has an own model, own weapon, three phases, a counter stance or last-quarter moves, a talk before and after, and new attack patterns. If you lose, you start again in front of them.
+
+## Twelve things that cannot be bought
+- Eight weapons, each with its own signature move: Heron's Patience, Green Silence, The Mason's Last Word, Hollowmarch, The Magpies, Feast Day, Thirty-One, The Left Flank.
+- Four sets of clothes: Rainkeeper, Courier's Red, Riverborn, Moonwell Robe.
+- One in each new region: three with the great foes, nine in old coffers off the roads, guarded by Keepers. Finish a region's tale and its coffer is marked on your map.
+
+## Sound
+- Seven new pieces of music: six for the new regions, one for the great foes.
+- Rivers, the waterfall, lake water, birds, crickets and an owl at night, bamboo, crows and dripping caves. They grow and move with where you stand.
+- 129 new spoken lines: everybody with a tale, the people on the roads, the memories you read, and the great foes. 655 in all.
+
 # The Last Furrow: the Long Valley (v18)
 
 Backup of the version before this update: the commit before this one (v17).

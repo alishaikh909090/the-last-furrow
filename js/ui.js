@@ -12,10 +12,10 @@ import { SIG } from './sig.js';
 import { BUILD, STONES } from './wild.js';
 export const K = {};                             // what game.js lends to the menus: run, save, toast, equip, goHome...
 export let M = null;                             // the open menu
-const el = $('menu'), N = {"w_sword": 0, "w_fang": 1, "w_spear": 2, "w_hammer": 3, "w_scythe": 4, "w_great": 5, "w_storm": 6, "w_comet": 7, "w_quake": 8, "w_harvest": 9, "w_willow": 10, "w_moon": 11, "w_oath": 12, "o_smith": 13, "o_reaper": 14, "o_fox": 15, "o_storm": 16, "o_frost": 17, "o_knight": 18, "o_husk": 19, "o_bell": 20, "b_boar": 21, "b_stag": 22, "b_ram": 23, "b_bear": 24, "b_toad": 25, "c_wren": 26, "c_sen": 27, "c_hilde": 28, "c_pim": 29, "c_nona": 30, "c_tam": 31, "c_yuna": 32, "c_brannoc": 33, "c_caul": 34, "c_isra": 35, "c_farmer": 36, "c_weaver": 37, "c_rook": 38};
+const el = $('menu'), N = {"w_sword": 0, "w_fang": 1, "w_spear": 2, "w_hammer": 3, "w_scythe": 4, "w_great": 5, "w_storm": 6, "w_comet": 7, "w_quake": 8, "w_harvest": 9, "w_willow": 10, "w_moon": 11, "w_oath": 12, "o_smith": 13, "o_reaper": 14, "o_fox": 15, "o_storm": 16, "o_frost": 17, "o_knight": 18, "o_husk": 19, "o_bell": 20, "b_boar": 21, "b_stag": 22, "b_ram": 23, "b_bear": 24, "b_toad": 25, "c_wren": 26, "c_sen": 27, "c_hilde": 28, "c_pim": 29, "c_nona": 30, "c_tam": 31, "c_yuna": 32, "c_brannoc": 33, "c_caul": 34, "c_isra": 35, "c_farmer": 36, "c_weaver": 37, "c_rook": 38, "w_heron": 39, "w_silence": 40, "w_chisel": 41, "w_hollow": 42, "w_magpie": 43, "w_feast": 44, "w_thirty": 45, "w_flank": 46, "o_rain": 47, "o_courier": 48, "o_river": 49, "o_moonrobe": 50, "c_lord": 51, "c_mere": 52, "c_stone": 53, "c_edric": 51};
 export const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 /* ---------- pictures ---------- */
-export const icoAt = k => { const n = N[k] ?? 0; return `--x:${(n % 8) / 7 * 100}%;--y:${(n / 8 | 0) / 4 * 100}%`; };
+export const icoAt = k => { const n = N[k] ?? 0; return `--x:${(n % 8) / 7 * 100}%;--y:${(n / 8 | 0) / 6 * 100}%`; };
 export const ico = k => `<i class="ic" style="${icoAt(k)}"></i>`;
 export const face = n => N['c_' + n] !== undefined ? 'c_' + n : null;
 const PATH = { // small drawings, 24 by 24
@@ -71,7 +71,7 @@ const nums = (id, l = lvl(id)) => { const w = WEAPONS[id]; return [['Damage', dm
 const stats = (id, vs) => { const A = nums(id), B = nums(vs || id); return `<div class="st">${A.map(([n, v, m], i) => { const o = B[i][1], d = v - o; return `<span>${n}</span><i style="--v:${clamp(v / m) * 100};--w:${clamp(o / m) * 100};--c:${d >= 0 ? 'var(--leaf)' : '#ff8a7e'}"></i><b class="${d > 0 ? 'up' : d < 0 ? 'dn2' : ''}">${v}${d ? ` ${d > 0 ? '+' : ''}${d}` : ''}</b>`; }).join('')}</div>`; };
 const pips = (l, next) => `<div class="lv">${Array.from({ length: 6 }, (_, i) => `<i class="${i < l ? 'f' : i === l && next ? 'nx' : ''}"></i>`).join('')}</div>`;
 const wInfo = (id, own) => `<p>${esc(WEAPONS[id].desc)}</p>${id !== S.weapon ? `<p>Compared with ${esc(WEAPONS[S.weapon].name)}</p>` : ''}${stats(id, S.weapon)}<p>${COMBO[WEAPONS[id].cls].length}-hit combo. Special: ${SPC[WEAPONS[id].cls]}.</p>${SIG[id] ? `<p><b>${esc(SIG[id].n)}</b>, at full charge. ${esc(SIG[id].x)}</p>` : ''}${own ? pips(lvl(id)) : ''}`;
-const oInfo = id => { const w = OUTFITS[id], L = [w.dmg && `+${w.dmg * 100 | 0}% damage`, w.hp && `+${w.hp} health`, w.coin && `+${w.coin * 100}% coins`, w.dodge && 'Longer dodge'].filter(Boolean); return `<p>${esc(w.desc.replace(/ ?\+[^.]*\./, '').replace('Longer dodge.', ''))}</p><div class="chips">${L.length ? L.join(', ') : 'No bonus, just style'}</div>`; };
+const oInfo = id => { const w = OUTFITS[id], L = [w.dmg && `+${w.dmg * 100 | 0}% damage`, w.hp && `+${w.hp} health`, w.coin && `+${w.coin * 100}% coins`, w.dodge && 'Longer dodge', w.soul && `Spirit +${w.soul * 100 | 0}%`].filter(Boolean); return `<p>${esc(w.desc.replace(/ ?\+[^.]*\./, '').replace('Longer dodge.', ''))}</p><div class="chips">${L.length ? L.join(', ') : 'No bonus, just style'}</div>`; };
 export const pts = () => S.ch * 2 + Object.keys(S.side).length + Object.keys(S.skills).length + (S.ptB || 0) - Object.keys(S.tree).length;
 const nm = (o, id) => o[id].name;
 

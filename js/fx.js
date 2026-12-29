@@ -27,9 +27,10 @@ for (const k in X) X[k] = { ...N, ...X[k] };
 const cur = JSON.parse(JSON.stringify(N)); cur.fog = new Color('#ffffff'); let bolt = 0, nextBolt = 5, snap = 1; export const atmoSnap = () => { snap = 1; };
 const CY = [[0, 'day'], [.42, 'day'], [.52, 'dusk'], [.60, 'dusk'], [.68, 'night'], [.86, 'night'], [.93, 'dawn'], [.97, 'dawn'], [1, 'day']];
 export const clock = t => { const u = ((t / 780) + .06) % 1; let i = 0; while (CY[i + 1][0] <= u) i++; const [a, x] = CY[i], [c, y] = CY[i + 1]; return [x, y, (u - a) / (c - a), u]; };
+let nowT = 0; export const airNow = () => [nowT, cur.rain];
 export const hourName = t => { const u = clock(t)[3]; return u < .44 ? 'Day' : u < .62 ? 'Evening' : u < .89 ? 'Night' : 'Dawn'; };
 const tc = new Color(), mulTo = (T, q, k) => { for (const f of ['lit', 'shd', 'sky']) for (let i = 0; i < 3; i++) T[f][i] *= lerp(1, q[f][i], k); T.fk *= lerp(1, q.fk, k); T.ray *= lerp(1, q.ray, k); for (const f of ['mist', 'rain', 'snow', 'wind']) T[f] += q[f] * k; T.glow = Math.max(T.glow, q.glow * k); if (q.fog && k > 0) { const m = q.fm * k; T.fc.lerp(tc.set(q.fog), m); } };
-export function stepAir(dt, time) { if (!BASE.lit) return; const T = { lit: [1, 1, 1], shd: [1, 1, 1], sky: [1, 1, 1], fk: 1, mist: 0, ray: 1, rain: 0, snow: 0, glow: 0, wind: 0, fc: BASE.fog.clone() };
+export function stepAir(dt, time) { nowT = time; if (!BASE.lit) return; const T = { lit: [1, 1, 1], shd: [1, 1, 1], sky: [1, 1, 1], fk: 1, mist: 0, ray: 1, rain: 0, snow: 0, glow: 0, wind: 0, fc: BASE.fog.clone() };
   if (!G.region?.night && !(post.uMem.value > 0)) { if (G.tod) mulTo(T, X[G.tod] || X.day, 1); else { const [x, y, k] = clock(time); mulTo(T, X[x], 1 - k); mulTo(T, X[y], k); } } if (G.wx && X[G.wx]) mulTo(T, X[G.wx], 1); if (A) mulTo(T, X[KIND[A.k].air], 1);
   for (let i = 0; i < 3; i++) { T.lit[i] = Math.max(T.lit[i], .40 + i * .05); T.shd[i] = Math.max(T.shd[i], .5); T.sky[i] = Math.max(T.sky[i], .12 + i * .03); }
   const k = snap ? 1 : 1 - Math.exp(-(A ? 1.6 : .9) * dt); snap = 0; for (const f of ['lit', 'shd', 'sky']) for (let i = 0; i < 3; i++) cur[f][i] = lerp(cur[f][i], T[f][i], k); for (const f of ['fk', 'mist', 'ray', 'rain', 'snow', 'glow', 'wind']) cur[f] = lerp(cur[f], T[f], k); cur.fog.lerp(T.fc, k);
@@ -52,7 +53,7 @@ H.bolt = (x, z) => { const o = bolts.sort((a, c) => a.t - c.t)[0], R = v3(1, 0, 
 /* ---------- the arena turns ---------- */
 const KIND = {
   storm: { air: 'storm', wall: '#9fc4ff', say: 'The storm breaks' }, fire: { air: 'blaze', wall: '#ff7a2a', say: 'The ground is burning' }, ice: { air: 'blizzard', wall: '#bfeaff', say: 'The blizzard closes in' },
-  veil: { air: 'veil', wall: '#7ff0c0', say: 'The mist wakes' }, dark: { air: 'dark', wall: '#8f9cf0', say: 'The light goes out' }, blood: { air: 'blood', wall: '#ff4a4a', say: 'A red moon rises' }
+  still: { air: 'day', wall: '#8f9aa8', say: '' }, veil: { air: 'veil', wall: '#7ff0c0', say: 'The mist wakes' }, dark: { air: 'dark', wall: '#8f9cf0', say: 'The light goes out' }, blood: { air: 'blood', wall: '#ff4a4a', say: 'A red moon rises' }
 };
 let A = null; const patches = []; export const arenaOn = () => A;
 const wall = new THREE.Mesh(new THREE.CylinderGeometry(1, 1.02, 1, 72, 1, true).translate(0, .5, 0), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { uT: U.uTime, uC: { value: new Color() }, uK: { value: 0 } }, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'uniform float uT,uK;uniform vec3 uC;varying vec2 u;float h(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}void main(){float x=u.x*120.;float f=n(vec2(x,u.y*4.-uT*2.6))*.6+n(vec2(x*2.3,u.y*8.-uT*4.4))*.4;float a=smoothstep(u.y,u.y+.28,f*.95+.12*(1.-u.y));a*=uK;if(a<.02)discard;gl_FragColor=vec4(mix(uC,vec3(1.,.97,.9),smoothstep(.55,.95,f-u.y*.7)),a*.95);}' })); wall.frustumCulled = false; wall.renderOrder = 3; wall.visible = false; scene.add(wall);

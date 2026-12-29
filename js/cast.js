@@ -1,5 +1,8 @@
 // Who wears what. Colours fill numbered slots: skin, hair, primary, secondary, leather, metal, accent, eye white, dark, glow, iris, blush, tongue, scarf/cape, horn.
 export const CAST = {
+ "lord": {"parts":["body","headO","beard","kinghelm","plate","pauldrons","gaunt","knees","belt","coat","cape"],"pal":["#b9a79c","#8a8480","#4a2024","#1f1b20","#2a2426","#5c5f68","#9a7f46","#ffffff","#141216","#ff6a4a","#d8483a","#a88a88","#7a4a4a","#5a1c20","#8a8c94"],"scale":1.0,"girth":1.06},
+ "mere": {"parts":["bodyF","headF","hairLong","lily","robe","train"],"pal":["#cfe4ea","#24485c","#7fb4c6","#a8d4dc","#4f8ca4","#dff4f8","#d6f2f4","#f4ffff","#12303e","#9ff0ff","#5fd8f0","#a8d0dc","#5a90a4","#8fcbd8","#cfeef4"],"scale":1.0,"girth":0.96},
+ "stone": {"parts":["stone"],"pal":["#8d877a","#6b665c","#8f897c","#66705a","#5c574e","#77736a","#a09a8c","#ffffff","#2a2824","#ffb45a","#ffb45a","#8d877a","#5c574e","#77736a","#8d877a"],"scale":1.0,"girth":1.0},
  "rook": {"parts":["body","head","hairHero","belt","skirt","scarf","pauldronL","wraps","knees"],"pal":["#f2b98a","#e8682a","#1f8a86","#3a4468","#7a4a2e","#b9c6d2","#f2bb42","#ffffff","#2a1a24","#ffe08a","#2f8f8a","#ee8a72","#d9596a","#d8303e","#f0dfb8"],"scale":1,"girth":1.06},
  "sen": {"parts":["body","headO","hairSlick","beard","strawhat","belt","robe"],"pal":["#e0ab84","#f4f1ea","#f7ecd6","#c23440","#3c3348","#8d97a3","#c2303c","#ffffff","#2a1a24","#ffe08a","#5a6a8a","#dd8a72","#c9596a","#c23440","#f0dfb8"],"scale":0.97,"girth":0.98},
  "wren": {"parts":["bodyF","headF","hairLong","belt","skirt","scarf"],"pal":["#f6c49a","#e8682a","#f3e6c8","#6b87b8","#8a5a3a","#b9c6d2","#5fb8c4","#ffffff","#2a1a24","#ffe08a","#2f8f8a","#f29a86","#d9596a","#5fb8c4","#f0dfb8"],"scale":0.9,"girth":0.96},

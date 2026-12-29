@@ -12,6 +12,14 @@ export const WEAPONS = {
   harvest: { name: 'Red Harvest', cls: 'scythe', dmg: 58, po: 8, price: 900, need: 8, desc: "Sen's old war scythe, reforged." },
   willow: { name: 'Willow Blade', cls: 'long', dmg: 38, po: 4.6, price: 280, need: 2, desc: 'A long, light sword. Six cuts to a breath.' },
   moon: { name: 'Moonless', cls: 'long', dmg: 55, po: 6, price: 860, need: 8, desc: 'You hear it after it has already passed.' },
+  heron: { name: "Heron's Patience", cls: 'spear', dmg: 50, po: 6, price: 0, story: 1, found: 'reed', desc: 'White wood, black bands. It waits, and then it does not.' },
+  silence: { name: 'Green Silence', cls: 'long', dmg: 50, po: 5.2, price: 0, story: 1, found: 'greensea', desc: 'Cut from living bamboo and never quite stopped growing.' },
+  chisel: { name: "The Mason's Last Word", cls: 'hammer', dmg: 60, po: 14, price: 0, story: 1, found: 'giants', desc: 'Warm on one side, as if somebody had just put it down.' },
+  hollow: { name: 'Hollowmarch', cls: 'great', dmg: 60, po: 11, price: 0, story: 1, found: 'march', desc: 'The sword of a lord who kept everyone safe, and nobody free.' },
+  magpie: { name: 'The Magpies', cls: 'fangs', dmg: 45, po: 4, price: 0, story: 1, found: 'crow', desc: 'Two for joy. They come back to whoever feeds them.' },
+  feast: { name: 'Feast Day', cls: 'scythe', dmg: 54, po: 7.4, price: 0, story: 1, found: 'orchard', desc: 'It was hung with lamps once. One of them is still lit.' },
+  thirty: { name: 'Thirty-One', cls: 'sword', dmg: 54, po: 7, price: 0, story: 1, found: 'steps', desc: 'One red notch for every step somebody was afraid to take.' },
+  flank: { name: 'The Left Flank', cls: 'spear', dmg: 52, po: 7, price: 0, story: 1, found: 'grave', desc: 'A standard on a spear. People stand up straighter near it.' },
   oath: { name: 'Oathkeeper', cls: 'sword', dmg: 60, po: 8, price: 0, story: 1, desc: 'A sword that remembers every name spoken over it.' }
 };
 const R = ['#f2b98a', '#e8682a'], E = ['#ffffff', '#2a1a24', '#ffe08a', '#2f8f8a', '#ee8a72', '#d9596a'];
@@ -24,6 +32,10 @@ export const OUTFITS = {
   frost: { name: 'Frostmoor Furs', price: 460, need: 6, hp: 20, desc: 'Warm and thick. +20 health.', parts: ['body', 'head', 'hairHero', 'belt', 'coat', 'cape', 'pauldrons', 'gaunt'], pal: P('#e8f0f8', '#5a7a9a', '#6b5a54', '#9fc4dc', '#8fd0e8', '#4f7fa8', '#dff4ff') },
   knight: { name: 'Gilded Plate', price: 640, need: 7, hp: 35, desc: "Brannoc's spare set. +35 health.", parts: ['body', 'head', 'hairHero', 'belt', 'plate', 'pauldrons', 'gaunt', 'knees', 'cape', 'skirt'], pal: P('#7a2f4a', '#4a4058', '#5a3a2e', '#d8b45a', '#fff0c0', '#8a2f3f') },
   husk: { name: 'King of Husks', price: 720, need: 9, dmg: .12, desc: 'They hate it. +12% damage.', parts: ['body', 'head', 'hairHero', 'crown', 'belt', 'robe', 'cape', 'pauldrons', 'wraps'], pal: P('#5a4a34', '#2f4a40', '#3a2a24', '#8a7a4a', '#7ff0d8', '#3a2f58') },
+  rain: { name: 'Rainkeeper', price: 0, story: 1, found: 'terraces', hp: 25, dodge: .06, desc: 'A coat of rice straw, forty years dry. +25 health, longer dodge.', parts: ['body', 'head', 'hairHero', 'strawhat', 'belt', 'skirt', 'wraps', 'mino', 'knees'], pal: P('#4a5a48', '#33403a', '#5a4632', '#a8a08a', '#c9b274', '#a08a54') },
+  courier: { name: "Courier's Red", price: 0, story: 1, found: 'pass', dodge: .14, coin: .2, desc: 'Made for somebody who was always almost late. Longer dodge, +20% coins.', parts: ['body', 'head', 'hairHero', 'belt', 'coat', 'scarf', 'wraps', 'knees'], pal: P('#8a2f2a', '#2e2a30', '#5a3e2c', '#b9b2a4', '#d8a84a', '#e8dcc0') },
+  river: { name: 'Riverborn', price: 0, story: 1, found: 'falls', hp: 15, soul: .35, desc: 'Never dry, never cold. +15 health, spirit fills 35% faster.', parts: ['body', 'head', 'hairHero', 'belt', 'robe', 'train', 'wraps'], pal: P('#3f7f98', '#7fb8c8', '#24485c', '#b8dce4', '#bfe8f0', '#6fb0c4') },
+  moonrobe: { name: 'Moonwell Robe', price: 0, story: 1, found: 'moonwell', dmg: .08, soul: .2, desc: 'It throws a shadow at night. +8% damage, spirit fills 20% faster.', parts: ['body', 'head', 'hairHero', 'belt', 'robe', 'hood', 'cape', 'gaunt'], pal: P('#2c3a66', '#c4d0ea', '#262c48', '#a8b8dc', '#dfe8ff', '#1f2a52') },
   bell: { name: 'Bellbreaker', price: 0, story: 1, hp: 30, dmg: .1, desc: 'Cast from the last bell. +30 health, +10% damage.', parts: ['body', 'head', 'hairHero', 'belt', 'plate', 'pauldrons', 'gaunt', 'knees', 'coat', 'scarf'], pal: P('#1f2a44', '#1a2036', '#3a2a3a', '#46b8a8', '#ffd98a', '#ff5a4a') }
 };
 export const CHARMS = { seed: { name: 'Seed Pouch', price: 120, desc: 'Carry one more healing seed.' }, focus: { name: 'Whetstone Ring', price: 200, desc: 'Gold pips fill 50% faster.' }, thorn: { name: 'Bramble Knot', price: 260, desc: 'Take 15% less damage.' } };

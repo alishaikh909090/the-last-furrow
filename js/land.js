@@ -3,6 +3,7 @@ import { THREE, G, U, BASE, PI, TAU, clamp, lerp, ss, v3, Color, cam, scene, ren
 import { LANDAT, HEAD } from './models.js';
 import { LAND } from './lands.js';
 import { REGIONS } from './regions.js';
+import { RINGS } from './greats.js';
 import { placesOf, FLORA, SOLID, roadside, SPOTS, TOP } from './places.js';
 
 const N = 513, HALF = 512, N2 = N * N;
@@ -40,7 +41,7 @@ function textures() {
   const [c, g] = mkCanvas(1024, 1024); g.fillStyle = '#000'; g.fillRect(0, 0, 1024, 1024); g.lineCap = g.lineJoin = 'round'; g.globalCompositeOperation = 'lighter'; g.translate(HALF, HALF); const line = P => { g.beginPath(); for (let i = 0; i < P.length; i += 2) i ? g.lineTo(P[i], P[i + 1]) : g.moveTo(P[0], P[1]); g.stroke(); };
   for (const [k, P] of LAND.roads) for (const [w, a] of [[5.6, .3], [3.6, .5], [2, .5]]) { g.strokeStyle = `rgba(255,0,0,${a})`; g.lineWidth = w; line(P); }
   g.globalCompositeOperation = 'lighten'; for (const [, w, P] of LAND.rivers) { g.strokeStyle = 'rgb(0,120,0)'; g.lineWidth = w * 2 + 5; line(P); g.strokeStyle = 'rgb(0,255,0)'; g.lineWidth = w * 2 + 1.5; line(P); } for (const [, x, z, r] of LAND.lakes) { g.fillStyle = 'rgb(0,200,0)'; g.beginPath(); g.arc(x, z, r + 1, 0, TAU); g.fill(); }
-  g.fillStyle = 'rgb(0,0,255)'; for (const [x, z, r] of [...SPOTS.map(s => [s.x, s.z, s.k === 'cave' ? 12.5 : ['camp', 'fort', 'hamlet'].includes(s.k) ? 9.5 : 5.6]), [TOP.x, TOP.z, 17], ...LAND.tunnels.map(t => [t[0], t[1], 8]), ...LAND.bridges.map(b => [b[0], b[1], b[4] + 1])]) { g.beginPath(); g.arc(x, z, r, 0, TAU); g.fill(); } for (const id of IDS) for (const a of layOf(id).lay) if (a[5] > .3) { g.beginPath(); g.arc(a[1], a[2], a[5] + 1.6, 0, TAU); g.fill(); }
+  g.fillStyle = 'rgb(0,0,255)'; for (const [x, z, r] of [...SPOTS.map(s => [s.x, s.z, s.k === 'cave' ? 12.5 : ['camp', 'fort', 'hamlet'].includes(s.k) ? 9.5 : 5.6]), [TOP.x, TOP.z, 17], ...RINGS, ...LAND.tunnels.map(t => [t[0], t[1], 8]), ...LAND.bridges.map(b => [b[0], b[1], b[4] + 1])]) { g.beginPath(); g.arc(x, z, r, 0, TAU); g.fill(); } for (const id of IDS) for (const a of layOf(id).lay) if (a[5] > .3) { g.beginPath(); g.arc(a[1], a[2], a[5] + 1.6, 0, TAU); g.fill(); }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.NoColorSpace; t.flipY = false; t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; U.uCtl.value = t; W.ctl = c;
   const D = g.getImageData(0, 0, 1024, 1024).data; CTL = new Uint8Array(1024 * 1024); for (let i = 0; i < CTL.length; i++) CTL[i] = (D[i * 4] > 50 ? 1 : 0) | (D[i * 4 + 2] > 50 ? 2 : 0); }
 export const ctlAt = (x, z) => { const i = Math.round(x + HALF), j = Math.round(z + HALF); return i < 0 || j < 0 || i > 1023 || j > 1023 ? 0 : CTL[j * 1024 + i]; };
