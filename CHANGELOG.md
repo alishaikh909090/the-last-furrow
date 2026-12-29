@@ -3,7 +3,7 @@
 Backup of the version before this update: the commit before this one (v15).
 
 ## Combat
-- 26 new weapon forms: each of the seven weapon classes has its own J K, K K, K K K and swap entrance, and four have a new J J J K.
+- 31 new weapon forms: each of the seven weapon classes has its own J K, K K, K K K and swap entrance, and three have a new J J J K.
 - The edge of the weapon now decides who is hit, where and when: its path is checked five times per frame. A near miss inside the arc still counts, a few hundredths of a second later.
 - The weapon is turned onto the target as it lands, so blows meet bodies. Each weapon class stops time for its own length.
 - Swap works in the middle of combos and right after a parry in the story too. Each weapon answers a parry with its own cut.
@@ -11,7 +11,7 @@ Backup of the version before this update: the commit before this one (v15).
 - A second execution for every weapon class.
 
 ## Animation
-- Thirteen new recorded clips (CMU take 02_08 and Quaternius UAL): wide scythe cuts, real spear thrusts, slides, shield bash.
+- Eight new recorded clips (CMU take 02_08 and Quaternius UAL): wide scythe cuts, real spear thrusts, slides, shield bash.
 - Moves flow into each other with the speed the body had, instead of fading from a frozen pose. Standing feet stay planted.
 - With a target locked, hero and enemies step sideways and back with their shoulders on the opponent.
 
