@@ -1,3 +1,12 @@
+# The Last Furrow: Feet on the Ground (v30)
+
+- Walking and running are made again. One cycle of the legs now carries the body as far as the feet push it, so feet no longer skate. At a run a foot on the ground used to slide at the full speed of the body. The legs also move at a natural pace instead of nearly twice as fast.
+- Walk, stride, jog and sprint are recorded human movement, and they blend by speed.
+- Weight: it takes a moment to get up to speed, a sharp turn costs speed, and stopping takes a step. The body leans forward to start, back to stop, and into a turn. In a fight the controls stay quick.
+- Uphill is slower, downhill is faster, and ice and snow grip less.
+- X walks instead of running. On a gamepad or a phone, a small push of the stick walks.
+- Enemies, villagers, friends and people in story scenes walk the same way. Footsteps sound when a foot lands.
+
 # The Last Furrow: Indoors (v29)
 
 - Three places to walk into: your house in Goldmere, a temple under the shrine in Mistwood, and the hall under the bell at the Citadel. They have fires, lamps, windows and furniture. In your house you can sleep until a dry morning, which also fills your health, and change clothes and weapons. The temple and the hall each hide a chest.

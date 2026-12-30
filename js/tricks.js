@@ -1,4 +1,5 @@
 // Six enemies who do not fight fair: one is behind you, one stands in front of a friend, one learns, one pulls, one digs, one sews.
+import { pace } from './gait.js';
 import { THREE, G, PI, TAU, rnd, pick, clamp, ss, damp, wrap, v3, scene, U, LIGHT, emit, dust, soil, stamp, star, flash, ghost, sfx } from './world.js';
 import { H, p } from './beast.js';
 import { S, FOES, units, live, collide, POSE, W } from './actors.js';
@@ -31,7 +32,7 @@ const hand = u => { const q = v3().setFromMatrixPosition(u.rig.bones[11].matrixW
 function gather() { H.selfLinks?.(); H.chainLinks?.(); H.duoLinks?.(); for (const u of units) { if (u.team || ['dead', 'gone', 'spawn'].includes(u.st)) continue; if (u.type === 'ward' && u.guards && u.wOn) LK.push([0, ...hand(u), u.guards.pos.x, u.guards.h * .6, u.guards.pos.z, u.guards.rig?.scale || 1]); if (u.type === 'hook' && u.hx) LK.push([1, ...hand(u), u.hx.x, 1.0, u.hx.z, 1]); if (u.type === 'stitch' && u.st === 'sew' && u.sw) LK.push([2, ...hand(u), u.sw.x, .25, u.sw.z, 1], [2, ...hand(u), u.sw.x + .5, .2, u.sw.z + .3, 1]); } }
 /* ---------- minds ---------- */
 export const FALL = []; H.fell = u => { if (u.team || u.c.boss || u.sewn || u.c.fly || u.c.still || ['stitch', 'bomber', 'mole'].includes(u.type) || u.mt) return; FALL.push({ type: u.type, x: u.pos.x, z: u.pos.z, t: G.t }); if (FALL.length > 10) FALL.shift(); };
-function go(u, dt, vx, vz, ty, k = 9) { u.vx = damp(u.vx, vx, k, dt); u.vz = damp(u.vz, vz, k, dt); u.yaw += wrap(ty - u.yaw) * (1 - Math.exp(-9 * dt)); u.move(dt); const v = Math.hypot(u.vx, u.vz); u.run += v * dt * 2.9 / u.rig.scale; u.zb ??= 1; u.rig.pose(foeMove(u, POSE.run(u.run, .5), dt), 1 - Math.exp(-12 * dt)); u.sync(dt); return true; }
+function go(u, dt, vx, vz, ty, k = 9) { u.vx = damp(u.vx, vx, k, dt); u.vz = damp(u.vz, vz, k, dt); u.yaw += wrap(ty - u.yaw) * (1 - Math.exp(-9 * dt)); u.move(dt); const v = Math.hypot(u.vx, u.vz); u.run += v * dt * pace(v, u.rig.scale); u.zb ??= 1; u.rig.pose(foeMove(u, POSE.run(u.run, .5), dt), 1 - Math.exp(-12 * dt)); u.sync(dt); return true; }
 const still = (u, P, dt, k = 12) => { u.vx = damp(u.vx, 0, 9, dt); u.vz = damp(u.vz, 0, 9, dt); u.move(dt); u.rig.pose(P, 1 - Math.exp(-k * dt)); u.sync(dt); return true; };
 const DEAD = ['dead', 'gone', 'spawn', 'air', 'down', 'stun', 'lock'];
 const MIND = {
