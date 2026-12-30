@@ -133,7 +133,7 @@ export function journal(t = 0) {
   menu({ key: 'journal' + t, hub: 4, seg, items, look: t === 4 ? 'tiles' : '' });
 }
 /* ---------- settings ---------- */
-const PIC = ['Automatic', 'High', 'Smooth'], picOf = () => S.pm ?? [0, 1, 1, 2, 2][S.pic || 0], cardName = () => gpu.replace(/^ANGLE \((.*)\)$/, '$1').split(',').sort((a, c) => c.length - a.length)[0].replace(/\(R\)|\(TM\)|Direct3D.*|\(0x.*|vs_.*|, or similar/gi, '').trim() || 'unknown';
+const PIC = ['Automatic', 'High', 'Smooth'], picOf = () => S.pm || 0, cardName = () => gpu.replace(/^ANGLE \((.*)\)$/, '$1').split(',').sort((a, c) => c.length - a.length)[0].replace(/\(R\)|\(TM\)|Direct3D.*|\(0x.*|vs_.*|, or similar/gi, '').trim() || 'unknown';
 export const applyPic = fresh => { blur.on = !S.mb; const v = picOf(), m = v === 1 ? 'high' : v === 2 ? 'smooth' : autoMode(); if (m !== mode) setMode(m, fresh); };
 const code = () => btoa(unescape(encodeURIComponent(G.guest || JSON.stringify(S))));
 const DN = DIF.map(d => d.n);

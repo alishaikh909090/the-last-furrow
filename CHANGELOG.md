@@ -1,3 +1,8 @@
+# The Last Furrow: Forget the Old Picture Setting (v28.1)
+
+- The old fixed picture settings (Sharpest, Sharp and so on) no longer apply, so every computer starts on what suits it. A choice of High or Smooth made from now on is kept.
+- On Smooth, people a few steps away are painted with less work.
+
 # The Last Furrow: High and Smooth (v28)
 
 - Two pictures. A computer with a separate graphics card starts on High: finer people, sharper shadows, smoother edges. One without starts on Smooth: sixty frames first. Settings show which card is in use, and either can be chosen by hand. If a card cannot hold High, the game says so and changes to Smooth.
