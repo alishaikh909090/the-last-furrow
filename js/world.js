@@ -34,7 +34,7 @@ export const dbg = renderer.getContext().getExtension('WEBGL_debug_renderer_info
 export const gpu = dbg ? renderer.getContext().getParameter(dbg.UNMASKED_RENDERER_WEBGL) : 'Intel';
 // quality ladder: [render scale, wheat density]. Moves by itself to hold the frame rate.
 export const LEVELS = [[1.35, 1], [1, 1], [1, .72], [.9, .56], [.8, .44], [.7, .34], [.58, .26], [.46, .2]]; // sharpness goes last: wheat thins out before the picture gets softer
-const LK = 'last-furrow-level', kept = (() => { try { return localStorage.getItem(LK); } catch { return null; } })(); export const keepLevel = () => { try { localStorage.setItem(LK, level); } catch {} };
+const LK = 'last-furrow-level2', kept = (() => { try { return localStorage.getItem(LK); } catch { return null; } })(); export const keepLevel = () => { try { localStorage.setItem(LK, level); } catch {} };
 export let level = kept !== null && kept >= 0 && kept < 8 ? +kept : /U?HD Graphics|Mali|Adreno/i.test(gpu) ? 5 : /Intel|Swift/i.test(gpu) ? 4 : matchMedia('(pointer:coarse)').matches ? 4 : 1; if (kept === null && matchMedia('(pointer:coarse)').matches && /Mali|Adreno|PowerVR/i.test(gpu)) level = 6;
 
 /* ---------- painted textures ---------- */
@@ -119,16 +119,16 @@ const col3 = c => ({ value: new Color(c) });
 export const U = { uTime: { value: 0 }, uInk: { value: 0 }, uSun: { value: SUN }, uKey: { value: 0 }, uKeyD: { value: v3(0, 1, 0) }, uKeyC: { value: v3(1.1, 1.02, .92) }, uRimD: { value: v3(0, 1, 0) }, uRimK: { value: 0 }, uFillC: { value: v3(1.25, 1.2, 1.25) }, uPaint: { value: paintBrush() }, uFog: col3('#cfe3e2'), uFogK: { value: .0085 }, uPush: { value: Array.from({ length: 9 }, () => v3(0, -999, 0)) }, uMask: { value: null },
   uG0: col3('#a86a20'), uG1: col3('#f8cd62'), uE0: col3('#94601a'), uE1: col3('#e6a838'), uS0: col3('#382316'), uS1: col3('#855730'), uLit: { value: v3(1.16, 1.08, .94) }, uShd: { value: v3(.55, .48, .6) }, uShT: { value: v3(.52, .5, .68) },
   uW: { value: 0 }, uH0: { value: 0 }, uOrg: { value: new THREE.Vector2() }, uHgt: { value: null }, uNrm: { value: null }, uCtl: { value: null }, uPal: { value: null }, uGm: { value: v3(1, 1, 1) }, uWin: { value: new THREE.Vector4(-80, -80, 80, 80) },
-  uSh: { value: null }, uShM: { value: new THREE.Matrix4() }, uShOn: { value: 1 }, uRain: { value: 0 }, uSnw: { value: 0 }, uBD: { value: 22 }, uGK: { value: 0 }, uGT: { value: 0 }, uLfA: { value: new THREE.Vector4(.5, .3, .1, 0) }, uLfB: { value: v3(.3, .15, .06) }, uSn: { value: v3(0, 1, 0) } };
+  uSh: { value: null }, uShM: { value: new THREE.Matrix4() }, uShOn: { value: 1 }, uRain: { value: 0 }, uSnw: { value: 0 }, uBD: { value: 22 }, uLQ: { value: 0 }, uGK: { value: 0 }, uGT: { value: 0 }, uLfA: { value: new THREE.Vector4(.5, .3, .1, 0) }, uLfB: { value: v3(.3, .15, .06) }, uSn: { value: v3(0, 1, 0) } };
 export const WORLD = 160;
 export const FOG = `uniform vec3 uFog;uniform float uInk,uFogK;vec3 fogit(vec3 c,float d){return mix(c,uFog,.8*(1.-exp(-d*uFogK)));}`;
 // the lie of the land: heights for the vertex shaders, colours and roads for the rest. Off (uW 0) in the places that are not on the map
 export const HGT = `uniform highp sampler2D uHgt;uniform float uW,uH0;uniform vec2 uOrg;float hAt(vec2 l){if(uW<.5)return 0.;vec2 q=clamp((l+uOrg+512.)*.5,vec2(0.),vec2(511.99)),i=floor(q),f=q-i;ivec2 a=ivec2(i);return mix(mix(texelFetch(uHgt,a,0).r,texelFetch(uHgt,a+ivec2(1,0),0).r,f.x),mix(texelFetch(uHgt,a+ivec2(0,1),0).r,texelFetch(uHgt,a+ivec2(1,1),0).r,f.x),f.y)-uH0;}`;
 export const PALG = `uniform sampler2D uPal,uCtl,uNrm;uniform vec3 uGm;vec4 pal(vec2 l,float r){vec2 q=(l+uOrg)/1024.+.5;return texture2D(uPal,vec2(q.x,(r+clamp(q.y,.004,.996))/8.));}vec4 nrm(vec2 l){return texture2D(uNrm,((l+uOrg+512.)*.5+.5)/513.);}`;
 export const MSK = `uniform vec4 uWin;vec4 msk(vec2 l){return texture2D(uMask,(l+uOrg)/${WORLD}.+.5)*step(uWin.x,l.x)*step(uWin.y,l.y)*step(l.x,uWin.z)*step(l.y,uWin.w);}`;
-export const SHD = `uniform sampler2D uSh;uniform mat4 uShM;uniform float uShOn;float sh1(vec3 q){return step(texture2D(uSh,q.xy).r,q.z-.0016);}float sun1(vec3 w){vec3 q=(uShM*vec4(w,1.)).xyz;if(abs(q.x-.5)>.49||abs(q.y-.5)>.49||q.z>1.)return 0.;return sh1(q)*uShOn;}
+export const SHD = `uniform float uLQ;uniform sampler2D uSh;uniform mat4 uShM;uniform float uShOn;float sh1(vec3 q){return step(texture2D(uSh,q.xy).r,q.z-.0016);}float sun1(vec3 w){vec3 q=(uShM*vec4(w,1.)).xyz;if(abs(q.x-.5)>.49||abs(q.y-.5)>.49||q.z>1.)return 0.;return sh1(q)*uShOn;}
  float sun4(vec3 w,float r){vec3 q=(uShM*vec4(w,1.)).xyz;vec2 e=abs(q.xy-.5);if(max(e.x,e.y)>.49||q.z>1.)return 0.;float f=1.-smoothstep(.4,.49,max(e.x,e.y));float n=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))*6.2832;vec2 a=vec2(cos(n),sin(n)),b=vec2(-a.y,a.x);r/=1024.;
-  float z0=min(texture2D(uSh,q.xy+a*r*2.2).r,texture2D(uSh,q.xy-a*r*2.2).r);r*=.55+clamp((q.z-z0)*46.,0.,1.)*3.4;return f*uShOn*.25*(sh1(q+vec3(a*r,0.))+sh1(q+vec3(-a*r*.62,0.))+sh1(q+vec3(b*r*.86,0.))+sh1(q+vec3(-b*r*.34,0.)));}`; const SHDV = SHD.replace('gl_FragCoord.xy', 'w.xz*131.');
+  if(uLQ>.5)return f*uShOn*.5*(sh1(q+vec3(a*r,0.))+sh1(q+vec3(-a*r*.8,0.)));float z0=min(texture2D(uSh,q.xy+a*r*2.2).r,texture2D(uSh,q.xy-a*r*2.2).r);r*=.55+clamp((q.z-z0)*46.,0.,1.)*3.4;return f*uShOn*.25*(sh1(q+vec3(a*r,0.))+sh1(q+vec3(-a*r*.62,0.))+sh1(q+vec3(b*r*.86,0.))+sh1(q+vec3(-b*r*.34,0.)));}`; const SHDV = SHD.replace('gl_FragCoord.xy', 'w.xz*131.');
 /* what the ground is made of when you look down: flagstones, cracked salt, pebbles, fallen leaves, drawn lines */
 export const PVN = `float pvN(vec2 A){return 1.-smoothstep(.50,.60,texture2D(uPaint,A*.031).r);}`;
 export const GDT = `uniform float uGK,uGT,uBD;uniform vec4 uLfA;uniform vec3 uLfB,uSn;${PVN}
@@ -441,7 +441,7 @@ let sz = ''; export function resize() { const w = innerWidth, h = innerHeight; c
 addEventListener('resize', resize); export function keyLight(k, col = [1.04, .98, .92]) { U.uKey.value = k; const e = cam.matrixWorld.elements, R = v3(e[0], e[1], e[2]), T = v3(e[4], e[5], e[6]), B = v3(e[8], e[9], e[10]), s = R.dot(SUN) >= 0 ? 1 : -1; U.uRimD.value.set(0, 0, 0).addScaledVector(R, -s * .80).addScaledVector(T, .42).addScaledVector(B, -.55).normalize(); U.uKeyD.value.set(0, 0, 0).addScaledVector(R, s * .62).addScaledVector(T, .50).addScaledVector(B, .72).normalize(); const L = U.uLit.value; U.uKeyC.value.set(lerp(col[0], L.x, .4), lerp(col[1], L.y, .4), lerp(col[2], L.z, .4)); }
 // In cutscenes nothing has to react in a sixtieth of a second, so the picture gets the full resolution and smooth edges.
 let film = 0; export const setFilm = v => { if (v !== film) { film = v; resize(); } }; const FILM = [[1, 1, 4], [1, .7, 2], [.85, .5, 2], [.7, .32, 2], [.55, .22, 0]];
-export const setLevel = v => { level = v; resize(); }, bumpFar = () => { NEARP.value = film || G.mode !== 'play' || G.kc ? 0 : G.combat ? 2.1 : 1.2; U.uBD.value = film ? 22 : [22, 22, 16, 12, 9, 6, 4, 0][level]; };
+export const setLevel = v => { level = v; resize(); }, bumpFar = () => { NEARP.value = film || G.mode !== 'play' || G.kc ? 0 : G.combat ? 2.1 : 1.2; U.uLQ.value = !film && level > 3 ? 1 : 0; U.uBD.value = film ? 22 : [22, 22, 16, 12, 9, 6, 4, 0][level]; };
 let fr = 0; G.rel = () => 0; const up = []; export const LX = { draw: () => {} };
 // only turning the camera smears the picture, never walking, and never a cut to another shot
 const mbA = new THREE.Matrix4(), mbB = new THREE.Matrix4(), mbQ = new THREE.Quaternion(); let mbT = 0; export const blur = { on: 1 };
@@ -459,7 +459,7 @@ export function render(focus) { bumpFar(); LX.draw(focus); stepLamps(); stepGoat
   turnBlur(); for (let i = 0; i < up.length; i += 2) up[i].position.y = up[i + 1];
   pScene.children[0].material = U.uInk.value > .5 || post.uBW.value.x > .001 || post.uSpl.value.z > .001 ? pFull : pLean; renderer.setRenderTarget(null); renderer.render(pScene, stampCam);
 }
-const lod = () => { const R = film ? 34 : level > 5 ? 13 : level > 3 ? 18 : 24; for (const q of props) if (q.c) { const d = Math.hypot(q.lx - cam.position.x, q.lz - cam.position.z); if (q.f) { const n = d < R + (q.o.visible ? 1.5 : 0); q.o.visible = n; q.f.visible = !n; } } };
+const lod = () => { const R = film ? 34 : level > 4 ? 13 : level > 3 ? 17 : 24; for (const q of props) if (q.c) { const d = Math.hypot(q.lx - cam.position.x, q.lz - cam.position.z); if (q.f) { const n = d < R + (q.o.visible ? 1.5 : 0); q.o.visible = n; q.f.visible = !n; } } };
 let volK = 1, wetK = 0, rayK = .3; export const setRays = v => { rayK = v; }, BASE = {}; const warm = new Set(); export const warmUp = () => { if (warm.size > 1) return; warm.add(warm.size); renderer.setRenderTarget(null); renderer.compile(scene, cam); for (const m of [pFull, pLean]) { pScene.children[0].material = m; renderer.compile(pScene, stampCam); } renderer.compile(kS, stampCam); }; // build every effect's shader before it is first needed
 /* ---------- loading a region ---------- */
 // the small things that can break, and where their corners are inside the merged scenery

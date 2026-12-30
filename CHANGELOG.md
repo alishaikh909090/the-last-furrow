@@ -1,3 +1,9 @@
+# The Last Furrow: Tuned on a Real Laptop (v27.3)
+
+- Timed on an Intel UHD 620. Characters are drawn shape first, so nothing hidden is painted. The sky comes last and near grass first. Lower quality levels use a light edge smoothing instead of MSAA, fewer shadow samples, and simpler people and houses further away.
+- The game chooses its quality level afresh after this update.
+- Fixed: a boss with nobody to aim at could stop the game.
+
 # The Last Furrow: Measured on a Real Laptop (v27.1)
 
 Backup of the version before this update: the commit before this one (v27).
