@@ -1,3 +1,23 @@
+# The Last Furrow: Strings (v27)
+
+Backup of the version before this update: the commit before this one (v26).
+
+**Champions have strings**
+- Thirteen human champions, twenty-five named strings, each with its own rhythm. Quick blows, then one that is held back. The row under the name shows how much of it you have parried.
+- Parry every gold blow and dodge the red ones, and J answers the whole string: three cuts round them and one from above. It takes a good piece of their health and posture.
+- They stay with you for the length of a string, so stepping back does not end it.
+
+**Weapons weigh something**
+- Maul: heavy blows throw people through the air, and an overhead one knocks the crowd apart. Great sword: throws sideways, turns the big ones round. Scythe: pulls them in, takes the legs away. Spear: drives back and goes through to the one behind. Long sword: the heavy cut is felt a moment later. Twin blades: the seventh quick cut opens a wound.
+- The last blow decides how they fall, and which way.
+
+**Camera**
+- Fences, trees and enemies between you and the camera melt away in a fight.
+- The white flash on a hit is softer, so you can see who you hit.
+
+**Speed**
+- 14 to 18 percent faster than v26 on a software renderer, with the same look: solid pieces are drawn from outside only, each surface only carries the arithmetic it needs, and people further away use fewer triangles.
+
 # The Last Furrow: Everyone Else (v26)
 
 Backup of the version before this update: the commit before this one (v25).
