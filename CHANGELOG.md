@@ -1,3 +1,26 @@
+# The Last Furrow: The Hero, the Light, the Field (v25)
+
+Backup of the version before this update: the commit before this one (v24.1).
+
+**The hero**
+- A new model: cloth that folds and gathers, a tunic that closes across the chest, leather gloves, laced forearm guards, plated shoulder with rivets, new belt, boots, knees, scarf, cape and coats, and hair in fine locks. All fourteen outfits.
+
+**Light**
+- Light hangs in the air: sunbeams between trees and houses, a glow round every lamp and fire. Shadows are sharp where something touches the ground and soft further away.
+
+**Wheat and grass**
+- Drawn again, stalk by stalk, with sun shining through. Meadows have grass now, not wheat. What you cut falls, lies there, and is trodden in.
+
+**Fire, smoke, blood**
+- Real flames with smoke above them, at every brazier and campfire too. Dust and smoke that tear apart. Wet drops and a fine mist.
+
+**Fighting**
+- Guardians reach for you with an open hand. It cannot be parried: dodge it and he is open. If he gets you, hit J fast to kick yourself free.
+- Two at once: K on a stunned enemy with another stunned or badly hurt one close by finishes both in one scene.
+
+**Pictures**
+- All story and duel paintings made again.
+
 # The Last Furrow: Hands On (v24.1)
 
 Backup of the version before this update: the commit before this one (v24).

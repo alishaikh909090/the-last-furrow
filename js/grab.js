@@ -5,7 +5,7 @@ import { S, units, live, power, POSE, fling } from './actors.js';
 export const GR = { cd: 0, o: null, n: 0, slams: 0, clubs: 0, knees: 0, miss: 0, rest: 0 }, thrown = [];
 const ok = u => !['dead', 'gone', 'spawn'].includes(u.st), small = u => u.c.po <= 62 && !u.c.boss && !u.c.duel, plain = () => !G.duel && !G.pvp && !G.practice, sn = Math.sin, bend = (l, r) => ({ legL: l[0], shinL: [l[1], 0, 0], legR: r[0], shinR: [r[1], 0, 0] });
 /* ---------- the hero ---------- */
-const LUNGE = { at: [0, -.16, .12], hips: [.22, .35, 0], chest: [.35, .45, 0], head: [-.4, -.7, 0], armL: [-1.45, 0, .1], foreL: [-.1, 0, 0], armR: [.5, 0, -.5], foreR: [-.9, 0, 0], ...bend([[-1, 0, .1], .75], [[.75, 0, -.1], .35]) };
+export const LUNGE = { at: [0, -.16, .12], hips: [.22, .35, 0], chest: [.35, .45, 0], head: [-.4, -.7, 0], armL: [-1.45, 0, .1], foreL: [-.1, 0, 0], armR: [.5, 0, -.5], foreR: [-.9, 0, 0], ...bend([[-1, 0, .1], .75], [[.75, 0, -.1], .35]) };
 const CLINCH = t => ({ at: [0, -.13 + .012 * sn(t * 13), .04], hips: [.10, -.22, 0], chest: [.16, .10 + .05 * sn(t * 9), 0], head: [-.12, .12, 0], armL: [-1.3, 0, .2], foreL: [-.7, 0, 0], armR: [-1.3, 0, -.2], foreR: [-.7, 0, 0], ...bend([[-.62, 0, .16], .72], [[.5, 0, -.18], .42]) });
 const KNEE = k => ({ at: [0, -.05, .1 * k], hips: [-.18 * k, .35 * k, 0], chest: [.3 - .3 * k, -.15, 0], head: [.1, 0, 0], armL: [-1, 0, .2], foreL: [-1, 0, 0], armR: [-1, 0, -.2], foreR: [-1, 0, 0], ...bend([[.12, 0, .1], .18], [[-1.75 * k + .4 * (1 - k), 0, -.05], 2 * k + .4 * (1 - k)]), footR: [.5 * k, 0, 0] });
 const LOAD = { at: [0, -.30, -.04], hips: [.3, 0, 0], chest: [.45, .25, 0], head: [-.2, 0, 0], armL: [-2.5, 0, .2], armR: [-2.5, 0, -.2], ...bend([[-1, 0, .22], 1.35], [[-.8, 0, -.22], 1.3]) };
@@ -13,18 +13,18 @@ const DUMP = { at: [0, -.22, .10], hips: [.62, 0, 0], chest: [.75, -.1, 0], head
 const SWING = t => ({ at: [0, -.12, -.10], hips: [-.16, 0, 0], chest: [-.14, 0, 0], head: [.12, 0, 0], armL: [-1.4, 0, .1], armR: [-1.4, 0, -.1], ...bend([[-.45 + .5 * sn(t * 24), 0, .2], .6], [[-.45 - .5 * sn(t * 24), 0, -.2], .6]) });
 const LETGO = { at: [0, -.10, .10], hips: [.2, .25, 0], chest: [.35, .3, 0], head: [-.3, -.4, 0], armL: [-1.7, 0, .55], armR: [-1.7, 0, -.55], foreL: [-.1, 0, 0], foreR: [-.1, 0, 0], ...bend([[-.8, 0, .1], .7], [[.6, 0, -.1], .3]) };
 /* ---------- the one he is holding ---------- */
-const HOLD = t => ({ hips: [-.06, 0, 0], chest: [-.1 + .07 * sn(t * 17), .12 * sn(t * 8), 0], head: [.3, .25 * sn(t * 7), 0], armL: [-1.2, 0, .1], armR: [-1.2, 0, -.1], foreL: [-1, 0, 0], foreR: [-1, 0, 0], ...bend([[-.25 + .3 * sn(t * 15), 0, .12], .5], [[.15 - .3 * sn(t * 15), 0, -.12], .45]), footL: [.5, 0, 0], footR: [.5, 0, 0] });
+export const HOLD = t => ({ hips: [-.06, 0, 0], chest: [-.1 + .07 * sn(t * 17), .12 * sn(t * 8), 0], head: [.3, .25 * sn(t * 7), 0], armL: [-1.2, 0, .1], armR: [-1.2, 0, -.1], foreL: [-1, 0, 0], foreR: [-1, 0, 0], ...bend([[-.25 + .3 * sn(t * 15), 0, .12], .5], [[.15 - .3 * sn(t * 15), 0, -.12], .45]), footL: [.5, 0, 0], footR: [.5, 0, 0] });
 const FOLD = { hips: [.35, 0, 0], chest: [.8, 0, 0], head: [.5, 0, 0], armL: [-.6, 0, .5], armR: [-.6, 0, -.5], foreL: [-.6, 0, 0], foreR: [-.6, 0, 0], ...bend([[.3, 0, .15], .5], [[.45, 0, -.15], .6]) };
-const LIMP = t => ({ hips: [0, 0, 0], chest: [-.25, 0, 0], head: [-.35, 0, 0], armL: [-2.5, 0, .3], armR: [-2.5, 0, -.3], foreL: [-.3, 0, 0], foreR: [-.3, 0, 0], ...bend([[.35 + .25 * sn(t * 13), 0, .2], .5], [[.1 - .25 * sn(t * 13), 0, -.2], .8]) });
+export const LIMP = t => ({ hips: [0, 0, 0], chest: [-.25, 0, 0], head: [-.35, 0, 0], armL: [-2.5, 0, .3], armR: [-2.5, 0, -.3], foreL: [-.3, 0, 0], foreR: [-.3, 0, 0], ...bend([[.35 + .25 * sn(t * 13), 0, .2], .5], [[.1 - .25 * sn(t * 13), 0, -.2], .8]) });
 /* ---------- hands that really hold: bend an arm so that the hand is at a point in the world ---------- */
-const qa = new THREE.Quaternion(), qb = new THREE.Quaternion(), wp = (b, v = v3()) => v.setFromMatrixPosition(b.matrixWorld);
+const qa = new THREE.Quaternion(), qb = new THREE.Quaternion(); export const wp = (b, v = v3()) => v.setFromMatrixPosition(b.matrixWorld);
 const turnTo = (o, c, goal) => { const a = wp(o), cur = wp(c).sub(a).normalize(), w = goal.clone().sub(a).normalize(); qa.setFromUnitVectors(cur, w); o.getWorldQuaternion(qb).premultiply(qa); o.parent.getWorldQuaternion(qa).invert(); o.quaternion.copy(qa.multiply(qb)); o.updateMatrixWorld(true); };
-function reach(r, side, T, w = 1) {
+export function reach(r, side, T, w = 1) {
   if (w <= 0) return; const B = r.bones, i = side ? 9 : 6, k = r.g.scale.x, A = wp(B[i]), la = B[i + 1].position.length() * k, lb = B[i + 2].position.length() * k, to = wp(B[i + 2]).lerp(T, w).sub(A), D = clamp(to.length(), .12, (la + lb) * .995); to.normalize();
   const y = r.g.rotation.y, s = side ? -.8 : .8, pole = v3(Math.cos(y) * s, -1, -Math.sin(y) * s); pole.addScaledVector(to, -pole.dot(to)).normalize(); const ca = clamp((la * la + D * D - lb * lb) / (2 * la * D), -1, 1);
   turnTo(B[i], B[i + 1], A.clone().addScaledVector(to, la * ca).addScaledVector(pole, la * Math.sqrt(1 - ca * ca))); turnTo(B[i + 1], B[i + 2], A.clone().addScaledVector(to, D));
 }
-const onChest = (u, x, y, z) => u.rig.bones[1].localToWorld(v3(x, y, z));
+export const onChest = (u, x, y, z) => u.rig.bones[1].localToWorld(v3(x, y, z));
 /* ---------- what can be done now ---------- */
 const hint = document.createElement('div'); hint.id = 'hold'; $('hud').append(hint);
 const say = v => { if (hint.v === v) return; hint.v = v; hint.className = v ? 'on' : ''; if (v) hint.innerHTML = document.body.classList.contains('touch') ? '<b>Slash</b>Knee<b>Special</b>Slam<b>Grab</b>Throw' : '<kbd>J</kbd>Knee<kbd>K</kbd>Slam<kbd>E</kbd>Throw'; };

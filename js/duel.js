@@ -14,7 +14,7 @@ export const LOADS = [
 ];
 const LV = { willow: 5, storm: 3, comet: 2, great: 3, scythe: 4, hammer: 4 };
 export const duelSave = i => { const [a, c] = LOADS[i].w; return { ...heroFor(7), weapon: a, weapon2: c, weapons: { [a]: LV[a], [c]: LV[c] }, tree: { iron1: 1, soul1: 1, shade1: 1, iron3: 1 }, skills: { riposte: 1 } }; };
-const COAT = { parts: ['body', 'head', 'hairHero', 'belt', 'coat', 'scarf', 'gaunt', 'knees', 'pauldronL'], pal: ['#f2b98a', '#d85a22', '#1b2430', '#10151f', '#2c2228', '#9aa8b8', '#c9202e', '#ffffff', '#2a1a24', '#ffe08a', '#2f8f8a', '#ee8a72', '#d9596a', '#c9202e', '#f0dfb8'] };
+const COAT = { parts: ['bodyHero', 'head', 'hairHeroH', 'beltH', 'coatH', 'scarfH', 'gauntH', 'kneesH', 'pauldronLH'], pal: ['#f2b98a', '#d85a22', '#1b2430', '#10151f', '#2c2228', '#9aa8b8', '#c9202e', '#ffffff', '#2a1a24', '#ffe08a', '#2f8f8a', '#ee8a72', '#d9596a', '#c9202e', '#f0dfb8'] };
 const ICON = "--x:0%;--y:0%;background-size:78%;background-position:center;background-repeat:no-repeat;background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 26h34l12-7v26l-12-7H26l-4 14H11l4-14H8z' fill='%23f2bb42' stroke='%2324141a' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M24 26v12M36 26v12' stroke='%2324141a' stroke-width='4'/%3E%3C/svg%3E\")";
 const SCALE = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24], note = i => 523 * 2 ** (SCALE[Math.min(i, SCALE.length - 1)] / 12);
 const pluck = i => { const f = note(i); tone(.20, .002, .9, f, f * .998, 'triangle'); tone(.09, .002, .6, f * 2.01, f * 2, 'sine'); };
