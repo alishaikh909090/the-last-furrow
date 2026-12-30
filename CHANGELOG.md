@@ -1,3 +1,26 @@
+# The Last Furrow: Everyone Else (v26)
+
+Backup of the version before this update: the commit before this one (v25).
+
+**People and enemies**
+- Everybody now wears what the hero got in v25: clothes with real folds, robes in panels, riveted plate, new helmets, belts, capes and coats. Villagers, soldiers, duelists and bosses.
+
+**Weapons**
+- Twenty-four weapons forged again: hollow-ground blades with a bright edge, wrapped grips, fitted guards and pommels. Same length and weight, so nothing changes in a fight.
+
+**Depth**
+- Contact shading: it gets darker where things touch, under eaves, between stones, around feet.
+- Thin trims and seams no longer sparkle as white dots. The ink outline no longer breaks through hair and coats as black patches.
+
+**Weather**
+- Rain and snow now reach into the distance in three layers. Rain lights up where it falls past a lamp. Snow settles on shoulders, roofs and stones.
+
+**Pictures**
+- All story paintings, duel paintings and icons drawn again.
+
+**Speed**
+- About 2 to 14 percent more work per picture than v25, measured on a software renderer. On a slow computer the game turns the shading and the far rain off by itself.
+
 # The Last Furrow: The Hero, the Light, the Field (v25)
 
 Backup of the version before this update: the commit before this one (v24.1).
