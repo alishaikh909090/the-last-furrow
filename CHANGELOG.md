@@ -1,3 +1,10 @@
+# The Last Furrow: Measured on a Real Laptop (v27.1)
+
+Backup of the version before this update: the commit before this one (v27).
+
+- The last step of the picture was timed on an Intel UHD 620 and took 12 of the 16 milliseconds a smooth frame has, at every quality level. Contact shading, far rain, lamp light and reflections on wet ground now share one pass at half size, and the parts only ink scenes need have a shader of their own. Same look.
+- On lower quality levels the canvas itself gets smaller too, so a slow computer gains the whole difference.
+
 # The Last Furrow: Strings (v27)
 
 Backup of the version before this update: the commit before this one (v26).
