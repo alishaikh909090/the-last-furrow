@@ -1,3 +1,12 @@
+# The Last Furrow: Indoors (v29)
+
+- Three places to walk into: your house in Goldmere, a temple under the shrine in Mistwood, and the hall under the bell at the Citadel. They have fires, lamps, windows and furniture. In your house you can sleep until a dry morning, which also fills your health, and change clothes and weapons. The temple and the hall each hide a chest.
+- Fights happen indoors too: the last duel of The Unremembered Champion, some tower floors and the arena. Walls stop everybody, the camera stays inside, and you can run up them.
+- The animal guardians have real fur, teeth and gums, and your cuts stay open on them.
+- Faces in story scenes: eyelids, brows and lips are drawn the right way round, and the lower lip follows the jaw.
+- Rivers and lakes reflect the sky and hills, are clear at the edge, carry foam, and show rain.
+- Fights leave marks: cuts and cracks on walls, pillars and trees, and footprints in snow, sand and mud.
+
 # The Last Furrow: Forget the Old Picture Setting (v28.1)
 
 - The old fixed picture settings (Sharpest, Sharp and so on) no longer apply, so every computer starts on what suits it. A choice of High or Smooth made from now on is kept.

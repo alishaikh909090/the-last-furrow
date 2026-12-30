@@ -8,13 +8,13 @@ export const POWERS = {
   hide: { n: 'Iron vest', d: 'Take 12% less damage', ic: 'o_smith', max: 4 }, exec: { n: 'Butcher', d: 'Finishing a stunned enemy heals 35', ic: 'w_great', max: 2 }, seeds: { n: 'Pocket of seeds', d: '+2 healing seeds now', ic: 'c_pim', max: 9 }
 };
 const COST = [['husk', 1, 0], ['lancer', 1.5, 0], ['archer', 1.6, 2], ['shield', 1.8, 2], ['bomber', 1.2, 3], ['spearman', 2.6, 4], ['assassin', 2.6, 5], ['priest', 3, 5], ['knight', 4.2, 6], ['brute', 4.5, 6], ['crow', 2, 3], ['rider', 4.6, 7], ['reaver', 3.4, 7], ['drummer', 3.4, 8], ['blade', 4.6, 9], ['shade', 2.6, 4], ['mole', 3, 5], ['hook', 3.4, 6], ['ward', 3.2, 6], ['stitch', 3.4, 7], ['mirror', 4.6, 8]];
-const BOSS = ['captain', 'twin', 'brannoc', 'sen', 'caul', 'hollow'], PLACES = ['fields', 'ember', 'mistwood', 'frost', 'citadel', 'marsh'];
+const BOSS = ['captain', 'twin', 'brannoc', 'sen', 'caul', 'hollow'], PLACES = ['fields', 'ember', 'mistwood', 'frost', 'citadel', 'marsh', 'temple', 'hall'];
 export const best = () => (S.best ??= { arena: null, rush: null });
 export const fmt = t => `${t / 60 | 0}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
 export const RUSH = [['boar', 'fields', 1], ['stag', 'mistwood', 2], ['ram', 'ember', 4], ['twin', 'ember', 5], ['brannoc', 'village', 4], ['bear', 'frost', 7], ['toad', 'marsh', 8], ['gorran', 'marsh', 9], ['sen', 'fields', 10], ['captain', 'citadel', 10], ['caul', 'citadel', 11], ['hollow', 'citadel', 12], ['ferry', 'saltshore', 14], ['vesper', 'foundry', 16], ['numb', 'lanternport', 18], ['oriel', 'whitepage', 20]];
 export const rushList = () => RUSH.filter(r => S.ng || S.ch >= r[2]);
 const heal = f => { p.hp = Math.min(p.max, p.hp + p.max * f); };
-function place(X, id) { const pick = X.rng ? a => a[X.rng() * a.length | 0] : Pick; H.arenaOff(); X.setRegion(id); G.wx = pick([null, null, 'rain', null]); G.tod = G.region.night ? null : pick(['day', 'dusk', 'night', 'dawn']); if (id === 'frost' && G.wx) G.wx = 'snowfall'; X.g.hero(0, -4, 0); G.armed = true; }
+function place(X, id) { const pick = X.rng ? a => a[X.rng() * a.length | 0] : Pick; H.arenaOff(); X.setRegion(id); G.wx = pick([null, null, 'rain', null]); G.tod = G.region.night ? null : pick(['day', 'dusk', 'night', 'dawn']); if (G.region.inside) G.wx = G.tod = null; if (id === 'frost' && G.wx) G.wx = 'snowfall'; X.g.hero(0, -4, 0); G.armed = true; }
 export function* arena(X) {
   const { g } = X, q0 = X.rng || Math.random, pick = a => a[q0() * a.length | 0], R = G.trial = { kind: 'arena', vs: X.vs, wave: 0, score: 0, kills: 0, pw: {} }; p.bf = {}; G.armed = true; G.wx = null; place(X, 'fields'); p.hp = p.max; G.kills = 0; let k0 = 0; g.tip('Survive. After every wave you choose one power.', 6); yield* g.wait(1.2);
   while (true) {
