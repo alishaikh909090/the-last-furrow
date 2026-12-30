@@ -1,3 +1,7 @@
+# The Last Furrow: It Knows When to Slow Down (v27.4)
+
+- Fixed: on a slow computer the game could mistake a slow picture for a slow screen and raise its own quality, which made it slower still. It now goes down until it is smooth and stays there.
+
 # The Last Furrow: Tuned on a Real Laptop (v27.3)
 
 - Timed on an Intel UHD 620. Characters are drawn shape first, so nothing hidden is painted. The sky comes last and near grass first. Lower quality levels use a light edge smoothing instead of MSAA, fewer shadow samples, and simpler people and houses further away.
