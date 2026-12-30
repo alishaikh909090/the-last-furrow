@@ -1,3 +1,10 @@
+# The Last Furrow: Harvest Moon (v31)
+
+- A new great power, Harvest Moon. Time stops, wheat made of light grows over the whole field, an orange moon rises, and the First Reaper stands up fifteen metres tall behind you and cuts it all, with every enemy who is in it. Then the cut wheat floats up and your blade burns gold for a while.
+- T in a fight, when the moon ring at the bottom left is full. Hits, parries and perfect parries fill it. It is full the first time. Press T again to go straight to the cut. On a gamepad: hold LB and press RB. On a phone: the Moon button.
+- It goes through armour and shells, and takes about a tenth of a boss's health.
+- Indoors the Reaper is smaller, so he fits. In co-op both players see it, without the film camera. It is not in duels or versus.
+
 # The Last Furrow: Feet on the Ground (v30)
 
 - Walking and running are made again. One cycle of the legs now carries the body as far as the feet push it, so feet no longer skate. At a run a foot on the ground used to slide at the full speed of the body. The legs also move at a natural pace instead of nearly twice as fast.
