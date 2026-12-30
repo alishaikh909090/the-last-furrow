@@ -11,7 +11,7 @@ const COST = [['husk', 1, 0], ['lancer', 1.5, 0], ['archer', 1.6, 2], ['shield',
 const BOSS = ['captain', 'twin', 'brannoc', 'sen', 'caul', 'hollow'], PLACES = ['fields', 'ember', 'mistwood', 'frost', 'citadel', 'marsh'];
 export const best = () => (S.best ??= { arena: null, rush: null });
 export const fmt = t => `${t / 60 | 0}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
-export const RUSH = [['boar', 'fields', 1], ['stag', 'mistwood', 2], ['ram', 'ember', 4], ['twin', 'ember', 5], ['brannoc', 'village', 4], ['bear', 'frost', 7], ['toad', 'marsh', 8], ['sen', 'fields', 10], ['captain', 'citadel', 10], ['caul', 'citadel', 11], ['hollow', 'citadel', 12], ['ferry', 'saltshore', 14], ['vesper', 'foundry', 16], ['numb', 'lanternport', 18], ['oriel', 'whitepage', 20]];
+export const RUSH = [['boar', 'fields', 1], ['stag', 'mistwood', 2], ['ram', 'ember', 4], ['twin', 'ember', 5], ['brannoc', 'village', 4], ['bear', 'frost', 7], ['toad', 'marsh', 8], ['gorran', 'marsh', 9], ['sen', 'fields', 10], ['captain', 'citadel', 10], ['caul', 'citadel', 11], ['hollow', 'citadel', 12], ['ferry', 'saltshore', 14], ['vesper', 'foundry', 16], ['numb', 'lanternport', 18], ['oriel', 'whitepage', 20]];
 export const rushList = () => RUSH.filter(r => S.ng || S.ch >= r[2]);
 const heal = f => { p.hp = Math.min(p.max, p.hp + p.max * f); };
 function place(X, id) { const pick = X.rng ? a => a[X.rng() * a.length | 0] : Pick; H.arenaOff(); X.setRegion(id); G.wx = pick([null, null, 'rain', null]); G.tod = G.region.night ? null : pick(['day', 'dusk', 'night', 'dawn']); if (id === 'frost' && G.wx) G.wx = 'snowfall'; X.g.hero(0, -4, 0); G.armed = true; }
@@ -29,7 +29,7 @@ export function* arena(X) {
 export function* rush(X) {
   const { g } = X, L = rushList(), R = G.trial = { kind: 'rush', t: 0, n: 0, of: L.length }; p.bf = {}; G.armed = true; let first = 1;
   for (const [id, reg, lv] of L) { if (!first) yield* g.fade(''); H.trialOff(); banishBeast(); for (const u of [...units]) if (u.team === 0) u.drop(); place(X, reg); if (first) { p.hp = p.max; first = 0; } else { heal(.6); p.heals = Math.min(5, p.heals + 2); } G.wx = null; G.lvl = Math.max(lv, Math.min(11, S.ch - 2) + (S.ng || 0) * 2); G.combat = 2; const tick = () => { if (H.live()) R.t += G.rdt; X.goal(`Boss ${R.n + 1} of ${L.length}. ${fmt(R.t)}`); };
-    if (FOES[id]) { const n = id === 'twin' ? 2 : 1; for (let i = 0; i < n; i++) X.spawn(id, -3 + i * 6, 8, { yaw: PI, mult: n > 1 ? .5 : .8 }); G.bossN = n; H.say(FOES[id].name); sfx.bell(.5); while (live(0).length) { tick(); yield; } while (p.st === 'exec' || G.ink > 0) yield; G.bossN = 1; }
+    if (FOES[id]) { const br = id === 'gorran', n = id === 'twin' || br ? 2 : 1; for (let i = 0; i < n; i++) X.spawn(br && i ? 'teale' : id, -3 + i * 6, 8, { yaw: PI, mult: n > 1 ? .5 : .8 }); G.bossN = n; if (br) G.bossName = 'Gorran and Teale'; H.say(br ? 'Gorran and Teale' : FOES[id].name); sfx.bell(.5); while (live(0).length) { tick(); yield; } while (p.st === 'exec' || G.ink > 0) yield; G.bossN = 1; G.bossName = null; }
     else { X.beast(id, 0, 24, .8); while (!b.down) { tick(); yield; } H.arenaOff(); H.trialOff(); while (G.ink > 0 || p.st === 'fin') yield; }
     H.arenaOff(); G.combat = 0; R.n++; H.say(R.n < L.length ? 'Next' : 'All of them'); yield* g.wait(1.6); }
   R.done = 1; const B = best(); B.rush ??= {}; const o = B.rush[L.length]; R.rec = !o || R.t < o; if (R.rec) B.rush[L.length] = R.t; X.save(); }

@@ -2,7 +2,7 @@
 import { THREE, G, PI, TAU, rnd, pick, clamp, ss, v3, damp, scene, cam, U, post, grid, LIGHT, emit, stamp, flash, star, ghost, sfx, inkTrail, $ } from './world.js';
 import { H, p, b, damageBeast, capsule } from './beast.js';
 import { S, units, live, power, W, blinkTo, POSE } from './actors.js';
-const ACC = { sword: '#ffb52e', fangs: '#ff3d2e', long: '#ff2b3a', spear: '#49b8ff', hammer: '#ff8a2a', scythe: '#b77bff', great: '#38e6cf' };
+const ACC = { claws: '#ff5a4a', chain: '#5fe0c0', sword: '#ffb52e', fangs: '#ff3d2e', long: '#ff2b3a', spear: '#49b8ff', hammer: '#ff8a2a', scythe: '#b77bff', great: '#38e6cf' };
 export const I = { g: 0, t: 0, on: 0, fin: 0, r0: 9, r1: 0, n: 0, h: 0, pr: 0, pf: 0, used: 0 }; const LEN = 9;
 /* ---------- brush strokes ---------- */
 const POOL = [], bG = grid((u, v) => v3(u, v, 0), 72, 3); let bi = 0;

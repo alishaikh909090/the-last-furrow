@@ -11,6 +11,8 @@ export const WEAPONS = {
   quake: { name: 'Quakemaker', cls: 'hammer', dmg: 62, po: 13, price: 820, need: 8, desc: 'Hilde says the ground still owes her an apology.' },
   harvest: { name: 'Red Harvest', cls: 'scythe', dmg: 58, po: 8, price: 900, need: 8, desc: "Sen's old war scythe, reforged." },
   willow: { name: 'Willow Blade', cls: 'long', dmg: 38, po: 4.6, price: 280, need: 2, desc: 'A long, light sword. Six cuts to a breath.' },
+  talon: { name: 'Iron Talons', cls: 'claws', dmg: 38, po: 3.2, price: 420, need: 4, desc: 'Four hooks on each hand. Stay close, and wounds stay open.' },
+  leash: { name: 'The Long Leash', cls: 'chain', dmg: 44, po: 5.6, price: 640, need: 5, desc: 'A sickle, a chain and a weight. Whoever keeps their distance does not keep it long.' },
   moon: { name: 'Moonless', cls: 'long', dmg: 55, po: 6, price: 860, need: 8, desc: 'You hear it after it has already passed.' },
   heron: { name: "Heron's Patience", cls: 'spear', dmg: 50, po: 6, price: 0, story: 1, found: 'reed', desc: 'White wood, black bands. It waits, and then it does not.' },
   silence: { name: 'Green Silence', cls: 'long', dmg: 50, po: 5.2, price: 0, story: 1, found: 'greensea', desc: 'Cut from living bamboo and never quite stopped growing.' },

@@ -26,6 +26,18 @@ export const FORMS = {
     two: F('Three Teeth', .62, .42, 3, [B('riseM', .11, .6, 2.4, 1.7, { s: -1, v: 10 }), B('rise', .23, .6, 2.4, 1.7, { v: 8 }), B('crossM', .37, .8, 2.5, 2, { k: 'h', v: 8 })]),
     three: F('Hawk Drop', .84, .58, 0, [B('kick', .17, .7, 2.5, 1.2, { k: 'k', v: 12 }), B('slam', .50, 2.1, 2.8, 1.5, { k: 'v', j: 1.3, big: 1, slam: 1 })]),
     in: F('Leaping Bite', .56, .34, 2, [B('cross', .15, .6, 2.6, 2, { k: 'h', s: -1, j: .7, v: 17 }), B('lowM', .30, .8, 2.6, 2, { k: 'h', v: 8 })]) },
+  claws: {
+    a: F('Under the Arm', .58, .36, 3, [B('slide', .14, .7, 2.4, 1.8, { k: 'h', v: 20, past: 1 }), B('riseM', .30, .7, 2.3, 1.9, { s: -1, turn: 1 }), B('cross', .42, .8, 2.3, 1.9, { k: 'h' })]),
+    c: F('Eight Hooks', .92, .68, 4, [B('rise', .10, .5, 2.4, 2, { v: 8 }), B('riseM', .19, .5, 2.4, 2, { s: -1, v: 6 }), B('cross', .28, .5, 2.4, 2, { k: 'h', v: 6 }), B('crossM', .37, .5, 2.4, 2, { k: 'h', s: -1, v: 6 }), B('turn', .56, 1.3, 2.7, 4, { k: 's', kb: 6, big: 1 })]),
+    two: F('Climb Them', .74, .50, 2, [B('kick', .15, .8, 2.4, 1.2, { k: 'k', v: 14, j: .5 }), B('dive', .42, 1.3, 2.6, 1.8, { k: 'v', j: 1.2, v: 9, past: 1 })]),
+    three: F('Open Book', .82, .58, 0, [B('cross', .20, 1.0, 2.5, 2.2, { k: 'h', v: 12 }), B('crossM', .24, 1.0, 2.5, 2.2, { k: 'h', s: -1 }), B('slam', .52, 2.2, 2.8, 1.5, { k: 'v', j: 1.2, v: 8, big: 1, slam: 1 })]),
+    in: F('Pounce', .56, .32, 2, [B('dive', .20, 1.3, 2.8, 1.8, { k: 'v', j: 1.1, v: 22 }), B('lowM', .36, .7, 2.5, 2, { k: 'h', v: 8 })]) },
+  chain: {
+    a: F('Come Here', .84, .58, 1, [B('stab', .20, .7, 6.8, .34, { k: 't', ch: 'f' }), B('kesa', .52, 1.5, 3, 2, { v: 13 })]),
+    c: F('Weather', 1.10, .82, 3, [B('turn', .22, .7, 3.8, 4, { k: 's', ch: 'o' }), B('sweep', .48, .8, 4.6, 4, { k: 's', ch: 'o' }), B('turn', .78, 1.4, 5.2, 4, { k: 's', ch: 'o', kb: 9, big: 1 })]),
+    two: F('Round the Ankles', .86, .58, 2, [B('low', .22, .8, 5.4, .8, { k: 'h', ch: 'f', big: 1 }), B('rise', .54, 1.4, 2.9, 1.9, { k: 'u', v: 12 })]),
+    three: F('Falling Bell', 1.06, .76, 0, [B('slam', .50, 2.8, 4.6, .9, { k: 'v', ch: 'd', j: 1.0, slam: 1, w: 3, brk: 1, big: 1 })]),
+    in: F('First Link', .66, .40, 1, [B('stab', .20, 1.2, 7.2, .36, { k: 't', ch: 'f', brk: 1 })]) },
   spear: {
     a: F('Reed Sweep', .72, .48, 2, [B('wmid', .20, 1.1, 3.5, 2.4, { k: 'h', v: 9, big: 1 }), B('thrust', .45, 1.1, 3.8, .6, { k: 't', v: 12 })]),
     c: 'wheel',
@@ -51,9 +63,9 @@ export const FORMS = {
     three: F('Broken Causeway', 1.22, .90, 0, [B('men', .54, 3, 3.5, 1.4, { k: 'v', v: 8, slam: 1, wave: 5, col: 'dust', brk: 1, big: 1 })]),
     in: F('Falling Portcullis', .84, .56, 1, [B('back', .28, 2, 3.5, 2.3, { k: 'h', s: -1, v: 14, brk: 1 })]) }
 };
-export const RIPOSTE = { sword: 'low', long: 'yoko', fangs: 'dive', spear: 'thrust', scythe: 'wup', hammer: 'age', great: 'back' };
+export const RIPOSTE = { claws: 'crossM', chain: 'low', sword: 'low', long: 'yoko', fangs: 'dive', spear: 'thrust', scythe: 'wup', hammer: 'age', great: 'back' };
 // how long the world stops when each kind of weapon bites: light cut, heavy cut
-export const BITE = { fangs: [.022, .055], sword: [.034, .075], long: [.038, .085], spear: [.030, .075], scythe: [.044, .090], great: [.060, .115], hammer: [.070, .130] };
+export const BITE = { claws: [.020, .055], chain: [.036, .085], fangs: [.022, .055], sword: [.034, .075], long: [.038, .085], spear: [.030, .075], scythe: [.044, .090], great: [.060, .115], hammer: [.070, .130] };
 export const blowAt = (fm, T) => { let i = 0; while (i < fm.b.length - 1 && T > fm.b[i].t + .055) i++; return i; };
 export function stepForm(h, near, dt, wx, wz) {
   const T = p.t, L = h.fm.b, i = blowAt(h.fm, T), q = L[i], t0 = i ? L[i - 1].t + .055 : 0, wait = p.ev <= i, fx = Math.sin(p.yaw), fz = Math.cos(p.yaw); let vx = 0, vz = 0, lift = 0;

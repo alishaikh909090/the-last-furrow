@@ -1,3 +1,15 @@
+# The Last Furrow: High and Smooth (v28)
+
+- Two pictures. A computer with a separate graphics card starts on High: finer people, sharper shadows, smoother edges. One without starts on Smooth: sixty frames first. Settings show which card is in use, and either can be chosen by hand. If a card cannot hold High, the game says so and changes to Smooth.
+- Big fights ask much less of the processor. About forty material lookups a frame are gone.
+- In the air: up to seven cuts, Space leaps to the next enemy and takes them up too, K brings everybody down.
+- Up the wall: Space into a wall, a tree or a pillar, then J to dive on somebody or K to come down on all of them.
+- Over the edge: enemies knocked into a river, the sea or down a long drop are gone. Champions climb back out, hurt.
+- Two new kinds of weapon, each with its own combo, heavy forms, finishers and signature: the chain sickle, which brings people to you, and iron claws, whose wounds keep bleeding.
+- New side mission, Two at the Bridge: Gorran and Teale fight as one. When one falls, the other picks up his weapon and fights on with both. Voiced. They are in the boss rush too.
+- Named boss strings now also happen in co-op, and a boss changes who it is after.
+- Fixed: an enemy staggered in the air could stay up there.
+
 # The Last Furrow: It Knows When to Slow Down (v27.4)
 
 - Fixed: on a slow computer the game could mistake a slow picture for a slow screen and raise its own quality, which made it slower still. It now goes down until it is smooth and stays there.

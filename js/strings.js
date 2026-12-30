@@ -2,7 +2,7 @@
 import { G, PI, TAU, rnd, clamp, ss, wrap, v3, emit, star, flash, sfx, ghost, slash, dust, $ } from './world.js';
 import { H, p } from './beast.js';
 import { units, live, power, POSE, spirit, collide, FOES } from './actors.js';
-import { cut } from './moves.js'; import { bleed } from './gore.js';
+import { cut } from './moves.js'; import { bleed } from './gore.js'; import { BSTR } from './bros.js';
 const ok = u => u && units.includes(u) && !['dead', 'gone', 'spawn'].includes(u.st), sn = Math.sin, cs = Math.cos;
 /* [cut, wind-up]. h d u: cuts, v: overhead, t: thrust, k: kick, s: red, to be dodged. A long wind-up in the middle is a held blow: that is the trap. */
 const Q = (nm, r, d, ph, seq) => ({ k: 'seq', w: 0, r, d, str: 1, nm, ph, seq });
@@ -21,9 +21,9 @@ export const STR = {
   numb: [Q('One, Two, and', 3.9, 14, 1, [['h', .48], ['h', .48], ['t', .82], ['v', .34]]), Q('Long Division', 3.9, 14, 2, [['t', .44], ['t', .22], ['h', .60], ['d', .22], ['d', .22], ['v', .76]])],
   oriel: [Q('A Straight Line', 3.9, 13, 1, [['t', .50], ['t', .30], ['d', .30], ['h', .72], ['t', .26]]), Q('Crossed Out', 4, 13, 2, [['d', .44], ['d', .24], ['h', .24], ['v', .84], ['d', .24], ['d', .24], ['t', .60]])]
 };
-export const deal = () => { for (const k in STR) if (FOES[k] && !FOES[k].mv.some(m => m.str)) FOES[k].mv = FOES[k].mv.concat(STR[k]); };
+export const deal = () => { STR.gorran = [BSTR.gorran[0]]; STR.teale = [BSTR.teale[0]]; for (const k in STR) if (FOES[k] && !FOES[k].mv.some(m => m.str)) FOES[k].mv = FOES[k].mv.concat(STR[k]); };
 /* how much a champion wants to play it: never twice in a row, never too soon */
-export const wish = (u, m) => G.t < (u.strT ?? (u.strT = G.t + rnd(5, 9))) || u.phase < m.ph || G.practice || G.noDeath || G.two ? 0 : m === u.strL ? .5 : 3.4;
+export const wish = (u, m) => G.t < (u.strT ?? (u.strT = G.t + rnd(5, 9))) || u.phase < m.ph || G.practice || G.noDeath || (G.two && u.target?.() && u.target() !== p) ? 0 : m === u.strL ? .5 : G.two ? 7 : 3.4;
 export const X = { s: null, a: null, on: 0, done: 0, tries: 0, fail: 0 }; let el = null;
 function row() { if (!el) { el = document.createElement('div'); el.id = 'strg'; $('bossbar').appendChild(el); } return el; }
 const paint = () => { const s = X.s; if (!s) return; row().innerHTML = `<span>${s.m.nm}</span>` + s.m.seq.map((q, i) => `<i class="${q[0] === 's' ? 'r ' : ''}${s.r[i] === 1 ? 'y' : s.r[i] === 0 ? 'n' : ''}"></i>`).join(''); el.className = 'on'; };
